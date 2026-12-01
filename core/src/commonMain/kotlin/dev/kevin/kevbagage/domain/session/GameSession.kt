@@ -1,60 +1,35 @@
 package dev.kevin.kevbagage.domain.session
 
-import dev.kevin.kevbagage.domain.model.Blocker
-import dev.kevin.kevbagage.domain.model.Dest
 import dev.kevin.kevbagage.domain.model.GameState
 import dev.kevin.kevbagage.domain.model.Level
+import dev.kevin.kevbagage.domain.model.Move
 import dev.kevin.kevbagage.domain.model.MoveResult
+import dev.kevin.kevbagage.domain.model.Placement
 import dev.kevin.kevbagage.domain.model.Status
 import dev.kevin.kevbagage.domain.rules.Rules
 import dev.kevin.kevbagage.domain.solver.Solver
-import dev.kevin.kevbagage.domain.solver.Verdict
 
-/** Pourquoi l'indice propose ce minibus. */
-enum class HintReason {
-    /** Le voyageur en tête de file l'attend. */
-    BOARD_NOW,
-
-    /** Il barre la route du minibus que la file attend. */
-    FREES,
-
-    /** Il prépare la suite sans encombrer le quai. */
-    PREPARE,
-}
-
-/** Un indice qui s'explique. */
-sealed interface Hint {
-    data class Play(
-        val busId: Int,
-        val reason: HintReason,
-        /** Destination attendue par la tête de file. */
-        val wanted: Dest,
-    ) : Hint
-
-    /** La partie n'est plus gagnable : il faut revenir en arrière. */
-    data object Undo : Hint
-
-    /** Recherche trop longue : pas d'indice sûr. */
-    data object None : Hint
-}
-
-/** Partie en cours, telle qu'on la sauvegarde : les coups joués et l'aide utilisée. */
+/** Partie en cours, telle qu'on la sauvegarde : les coups joués (codés en entiers) et l'aide utilisée. */
 data class SavedRun(
     val moves: List<Int> = emptyList(),
     val undos: Int = 0,
     val hints: Int = 0,
-)
+) {
+    /** Rien à garder : aucun coup, aucun indice (un indice vu reste compté, même avant le premier coup). */
+    val blank: Boolean get() = moves.isEmpty() && hints == 0
+}
 
 /**
- * Une partie sur un niveau : état courant, historique pour annuler (gratuit et illimité, même après
- * un échec), indices et décompte de l'aide utilisée pour les étoiles.
+ * Une partie sur un niveau : état courant, rotation de chaque bagage qui attend sur le trottoir,
+ * historique pour annuler (gratuit et illimité, même bloqué) et décompte de l'aide pour les étoiles.
  */
 class GameSession(
     val level: Level,
     saved: SavedRun = SavedRun(),
 ) {
     private val history = ArrayList<GameState>()
-    private val played = ArrayList<Int>()
+    private val played = ArrayList<Move>()
+    private val trayRot = IntArray(level.pieces.size) { level.pieces[it].startRot }
 
     var state: GameState = Rules.initial(level)
         private set
@@ -65,25 +40,44 @@ class GameSession(
     var hints: Int = saved.hints
         private set
 
-    val moves: List<Int> get() = played.toList()
+    val moves: List<Move> get() = played.toList()
 
     val canUndo: Boolean get() = history.isNotEmpty() && state.status != Status.WON
 
+    /** Rotation actuelle de chaque bagage : celle de sa pose, ou celle qu'il a sur le trottoir. */
+    val rotations: List<Int> get() = trayRot.toList()
+
     init {
         // Une sauvegarde abîmée s'arrête au premier coup impossible : la partie reste jouable.
-        for (id in saved.moves) {
-            if (tap(id) !is MoveResult.Moved) break
+        for (code in saved.moves) {
+            val move = Move.decode(code) ?: break
+            if (play(move) !is MoveResult.Moved) break
         }
     }
 
-    fun tap(busId: Int): MoveResult {
-        val result = Rules.tap(state, busId)
+    fun place(
+        pieceId: Int,
+        at: Placement,
+    ): MoveResult = play(Move.Place(pieceId, at))
+
+    fun remove(pieceId: Int): MoveResult = play(Move.Remove(pieceId))
+
+    private fun play(move: Move): MoveResult {
+        val result = Rules.play(state, move)
         if (result is MoveResult.Moved) {
             history += state
-            played += busId
+            played += move
             state = result.state
+            if (move is Move.Place) trayRot[move.pieceId] = move.at.rot
         }
         return result
+    }
+
+    /** Tourne d'un quart de tour un bagage qui attend sur le trottoir (ce n'est pas un coup). */
+    fun rotate(pieceId: Int): Boolean {
+        if (pieceId !in trayRot.indices || state.isPlaced(pieceId) || state.status == Status.WON) return false
+        trayRot[pieceId] = (trayRot[pieceId] + 1) % TURNS
+        return true
     }
 
     fun undo(): Boolean {
@@ -98,19 +92,24 @@ class GameSession(
         history.clear()
         played.clear()
         state = Rules.initial(level)
+        level.pieces.forEach { trayRot[it.id] = it.startRot }
+        // Recommencer efface les annulations, pas les indices déjà vus.
         undos = 0
-        hints = 0
     }
 
-    fun snapshot(): SavedRun = SavedRun(moves, undos, hints)
+    fun snapshot(): SavedRun = SavedRun(played.map { it.encode() }, undos, hints)
 
-    /** Vrai si la position actuelle ne peut plus être gagnée (`null` si la recherche n'a pas conclu). */
-    fun isDeadEnd(budget: Int = Solver.DEFAULT_BUDGET): Boolean? =
-        when (Solver.solve(state, budget).verdict) {
-            Verdict.DEAD -> true
-            Verdict.WINNABLE -> false
-            Verdict.UNKNOWN -> null
-        }
+    /** Bagages posés, du plus récent au plus ancien. */
+    fun recent(): List<Int> =
+        played
+            .asReversed()
+            .map {
+                when (it) {
+                    is Move.Place -> it.pieceId
+                    is Move.Remove -> it.pieceId
+                }
+            }.distinct()
+            .filter { state.isPlaced(it) }
 
     /** Compte un indice demandé (il coûte une étoile). */
     fun useHint() {
@@ -119,9 +118,9 @@ class GameSession(
 
     /** Demande un indice sur la position actuelle. */
     fun hint(budget: Int = Solver.DEFAULT_BUDGET): Hint {
-        if (state.status != Status.PLAYING) return Hint.None
+        if (state.status == Status.WON) return Hint.None
         useHint()
-        return hintFor(state, budget)
+        return Hints.hintFor(state, recent(), budget)
     }
 
     /** Étoiles d'une victoire : 3 sans aucune aide, 2 sans indice, 1 sinon. */
@@ -132,34 +131,7 @@ class GameSession(
             else -> 1
         }
 
-    companion object {
-        /** Indice pour la position [state] : calcul pur, utilisable hors du fil principal. */
-        fun hintFor(
-            state: GameState,
-            budget: Int = Solver.DEFAULT_BUDGET,
-        ): Hint {
-            val solution = Solver.solve(state, budget)
-            return when (solution.verdict) {
-                Verdict.DEAD -> Hint.Undo
-                Verdict.UNKNOWN -> Hint.None
-                Verdict.WINNABLE -> solution.moves.firstOrNull()?.let { explain(state, it) } ?: Hint.None
-            }
-        }
-
-        private fun explain(
-            state: GameState,
-            busId: Int,
-        ): Hint {
-            val level = state.level
-            val wanted = level.queue[state.served]
-            val frees = level.buses.any { state.inYard(it.id) && it.dest == wanted && Rules.blocker(state, it.id) == Blocker.ByBus(busId) }
-            val reason =
-                when {
-                    level.buses[busId].dest == wanted -> HintReason.BOARD_NOW
-                    frees -> HintReason.FREES
-                    else -> HintReason.PREPARE
-                }
-            return Hint.Play(busId, reason, wanted)
-        }
+    private companion object {
+        const val TURNS = 4
     }
 }

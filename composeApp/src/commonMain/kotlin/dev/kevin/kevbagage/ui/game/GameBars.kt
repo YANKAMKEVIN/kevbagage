@@ -1,5 +1,9 @@
 package dev.kevin.kevbagage.ui.game
 
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.slideOutVertically
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -40,28 +44,28 @@ import dev.kevin.kevbagage.resources.game_remaining_short
 import dev.kevin.kevbagage.resources.tool_hint
 import dev.kevin.kevbagage.resources.tool_restart
 import dev.kevin.kevbagage.resources.tool_undo
-import dev.kevin.kevbagage.ui.components.GareIcons
+import dev.kevin.kevbagage.ui.components.BagIcons
 import dev.kevin.kevbagage.ui.components.RoundIconButton
 import dev.kevin.kevbagage.ui.components.pulse
 import dev.kevin.kevbagage.ui.text.stageName
+import dev.kevin.kevbagage.ui.theme.BagColors
+import dev.kevin.kevbagage.ui.theme.BagTheme
 import dev.kevin.kevbagage.ui.theme.Dimens
-import dev.kevin.kevbagage.ui.theme.GareColors
-import dev.kevin.kevbagage.ui.theme.GareTheme
 import dev.kevin.kevbagage.ui.theme.Spacing
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 
-/** Barre du haut : pause à gauche, niveau au centre, voyageurs restants à droite. */
+/** Barre du haut : pause à gauche, niveau au centre, bagages encore à caser à droite. */
 @Composable
 fun GameTopBar(
     state: GameUiState,
     onEvent: (GameEvent) -> Unit,
 ) {
-    val remaining = state.game.remaining
+    val remaining = state.game?.remaining ?: 0
     val remainingLabel = pluralStringResource(Res.plurals.game_remaining, remaining, remaining)
     Box(Modifier.fillMaxWidth().height(Dimens.topBar).padding(horizontal = Spacing.m)) {
         RoundIconButton(
-            GareIcons.Pause,
+            BagIcons.Pause,
             stringResource(Res.string.game_pause),
             { onEvent(GameEvent.PauseClicked) },
             Modifier.align(Alignment.CenterStart).testTag("pause"),
@@ -71,7 +75,7 @@ fun GameTopBar(
                 is GameMode.Route -> {
                     Text(
                         stringResource(Res.string.game_level, mode.number),
-                        style = GareTheme.type.heading,
+                        style = BagTheme.type.heading,
                         modifier = Modifier.semantics { heading() },
                     )
                     Text(
@@ -82,13 +86,13 @@ fun GameTopBar(
                         } else {
                             stringResource(stageName(Campaign.stage(mode.number)))
                         },
-                        style = GareTheme.type.label,
+                        style = BagTheme.type.label,
                     )
                 }
                 is GameMode.Daily ->
                     Text(
                         stringResource(Res.string.game_daily),
-                        style = GareTheme.type.heading,
+                        style = BagTheme.type.heading,
                         modifier = Modifier.semantics { heading() },
                     )
             }
@@ -97,13 +101,24 @@ fun GameTopBar(
             Modifier
                 .align(Alignment.CenterEnd)
                 .clip(CircleShape)
-                .background(GareColors.Paper)
+                .background(BagColors.Paper)
                 .padding(horizontal = Spacing.m, vertical = Spacing.xxs)
                 .clearAndSetSemantics { contentDescription = remainingLabel },
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            Text("$remaining", style = GareTheme.type.number)
-            Text(stringResource(Res.string.game_remaining_short), style = GareTheme.type.caption)
+            // Le compteur défile à chaque bagage casé (ou repris).
+            AnimatedContent(
+                targetState = remaining,
+                transitionSpec = {
+                    if (targetState < initialState) {
+                        slideInVertically { it } togetherWith slideOutVertically { -it }
+                    } else {
+                        slideInVertically { -it } togetherWith slideOutVertically { it }
+                    }
+                },
+                label = "compteur",
+            ) { count -> Text("$count", style = BagTheme.type.number) }
+            Text(stringResource(Res.string.game_remaining_short), style = BagTheme.type.caption)
         }
     }
 }
@@ -114,21 +129,21 @@ fun GameToolBar(
     state: GameUiState,
     onEvent: (GameEvent) -> Unit,
 ) {
-    val playing = state.game.status == Status.PLAYING && state.overlay == Overlay.None
+    val playing = state.game?.status == Status.PLAYING && state.overlay == Overlay.None
     Row(
         Modifier.fillMaxWidth().height(Dimens.toolBar).padding(horizontal = Spacing.l),
         horizontalArrangement = Arrangement.SpaceEvenly,
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Tool(
-            GareIcons.Undo,
+            BagIcons.Undo,
             stringResource(Res.string.tool_undo),
             "annuler",
             enabled = state.canUndo,
             urgent = state.deadEnd && state.canUndo,
         ) { onEvent(GameEvent.UndoClicked) }
-        Tool(GareIcons.Hint, stringResource(Res.string.tool_hint), "indice", enabled = playing) { onEvent(GameEvent.HintClicked) }
-        Tool(GareIcons.Restart, stringResource(Res.string.tool_restart), "recommencer", enabled = state.canUndo) {
+        Tool(BagIcons.Hint, stringResource(Res.string.tool_hint), "indice", enabled = playing) { onEvent(GameEvent.HintClicked) }
+        Tool(BagIcons.Restart, stringResource(Res.string.tool_restart), "recommencer", enabled = state.canUndo) {
             onEvent(GameEvent.RestartClicked)
         }
     }
@@ -156,7 +171,7 @@ private fun Tool(
             onClick = onClick,
             enabled = enabled,
             size = Dimens.toolButton,
-            background = if (urgent) GareColors.Sun else GareColors.Paper,
+            background = if (urgent) BagColors.Sun else BagColors.Paper,
             modifier =
                 Modifier.testTag(tag).graphicsLayer {
                     scaleX = 1f + beat * URGENT_GROW
@@ -165,7 +180,7 @@ private fun Tool(
         )
         Text(
             label,
-            style = GareTheme.type.label.copy(color = if (enabled) GareColors.Ink else GareColors.InkSoft),
+            style = BagTheme.type.label.copy(color = if (enabled) BagColors.Ink else BagColors.InkSoft),
             modifier = Modifier.clearAndSetSemantics {},
         )
     }

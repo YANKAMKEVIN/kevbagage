@@ -1,79 +1,114 @@
 package dev.kevin.kevbagage.domain.model
 
-/** Un minibus à quai et le nombre de voyageurs déjà montés. */
-data class Docked(
-    val busId: Int,
-    val boarded: Int,
+/** Où est posé un bagage : sa rotation et le coin haut-gauche de sa forme tournée. */
+data class Placement(
+    val rot: Int,
+    val x: Int,
+    val y: Int,
 )
 
 enum class Status { PLAYING, WON, LOST }
 
-/** Pourquoi la partie est perdue. */
-enum class LossReason { QUAY_FULL, STUCK }
+/** Pourquoi une pose est refusée. */
+enum class Refusal {
+    /** Une case déborde du coffre ou de la galerie. */
+    OUT,
 
-/**
- * État d'une partie : les minibus encore dans la cour ([yard], un bit par minibus), le quai
- * (une entrée par place, `null` si libre) et le nombre de voyageurs déjà partis ([served]).
- */
+    /** Une case est déjà prise. */
+    OVERLAP,
+
+    /** Un fragile qui ne touche pas le toit partout. */
+    FRAGILE,
+
+    /** Un poulet loin de la fenêtre. */
+    POULET,
+
+    /** Un bidon hors du coffre, ou qui ne repose pas sur le plancher. */
+    LOURD,
+}
+
+/** Pourquoi la partie est bloquée (il faut reprendre un bagage). */
+sealed interface Loss {
+    /** Ce bagage ne trouve plus aucune place. */
+    data class NoRoom(
+        val pieceId: Int,
+    ) : Loss
+
+    /** Un recoin vide est plus petit que tous les bagages restants. */
+    data class Hole(
+        val cells: List<Cell>,
+    ) : Loss
+}
+
+/** État d'une partie : la pose de chaque bagage (`null` s'il attend sur le trottoir). */
 data class GameState(
     val level: Level,
-    val yard: Long,
-    val quay: List<Docked?>,
-    val served: Int,
+    val placed: List<Placement?>,
     val status: Status,
-    val loss: LossReason? = null,
+    val loss: Loss? = null,
 ) {
-    fun inYard(busId: Int): Boolean = yard and (1L shl busId) != 0L
+    fun isPlaced(pieceId: Int): Boolean = placed.getOrNull(pieceId) != null
 
-    val remaining: Int get() = level.queue.size - served
+    val remaining: Int get() = placed.count { it == null }
 
-    val freeSlots: Int get() = quay.count { it == null }
+    /** Bagage qui occupe la case ([x], [y]), ou `null`. */
+    fun pieceAt(
+        x: Int,
+        y: Int,
+    ): Int? {
+        if (!level.board.inside(x, y)) return null
+        val bit = 1L shl level.board.bit(x, y)
+        return placed.indices.firstOrNull { id -> placed[id]?.let { level.index.mask(id, it) and bit != 0L } == true }
+    }
 }
 
-/** Ce qui bloque un minibus. */
-sealed interface Blocker {
-    data class ByBus(
-        val busId: Int,
-    ) : Blocker
+/** Un coup : poser (ou déplacer) un bagage, ou le reprendre sur le trottoir. */
+sealed interface Move {
+    data class Place(
+        val pieceId: Int,
+        val at: Placement,
+    ) : Move
 
-    data class ByStall(
-        val cell: Cell,
-    ) : Blocker
+    data class Remove(
+        val pieceId: Int,
+    ) : Move
+
+    /** Un coup tient dans un entier (sauvegarde). */
+    fun encode(): Int =
+        when (this) {
+            is Place -> pieceId * PIECE_STEP + at.rot * ROT_STEP + at.y * GRID + at.x
+            is Remove -> -(pieceId + 1)
+        }
+
+    companion object {
+        const val GRID = 8
+        const val ROT_STEP = GRID * GRID
+        const val PIECE_STEP = ROT_STEP * 4
+        const val MAX_PIECES = 32
+        val RANGE: IntRange = -MAX_PIECES until MAX_PIECES * PIECE_STEP
+
+        fun decode(code: Int): Move? =
+            when {
+                code !in RANGE -> null
+                code < 0 -> Remove(-code - 1)
+                else -> Place(code / PIECE_STEP, Placement((code % PIECE_STEP) / ROT_STEP, code % GRID, (code % ROT_STEP) / GRID))
+            }
+    }
 }
 
-/** Ce qui s'est passé pendant un coup, dans l'ordre (l'écran l'anime tel quel). */
-sealed interface MoveEvent {
-    data class Exited(
-        val busId: Int,
-        val slot: Int,
-    ) : MoveEvent
-
-    data class Boarded(
-        val traveler: Int,
-        val busId: Int,
-        val seat: Int,
-    ) : MoveEvent
-
-    data class Departed(
-        val busId: Int,
-        val slot: Int,
-    ) : MoveEvent
-}
-
-/** Résultat d'un toucher sur un minibus. */
+/** Résultat d'un coup. */
 sealed interface MoveResult {
-    /** Le minibus est sorti : nouvel état et événements. */
     data class Moved(
         val state: GameState,
-        val events: List<MoveEvent>,
+        val move: Move,
     ) : MoveResult
 
-    /** Le minibus ne peut pas sortir : on dit pourquoi. */
-    data class Blocked(
-        val busId: Int,
-        val by: Blocker,
+    /** Pose refusée : on dit pourquoi. */
+    data class Refused(
+        val pieceId: Int,
+        val reason: Refusal,
     ) : MoveResult
 
-    /** Toucher sans objet (partie finie, minibus déjà sorti). */
+    /** Coup sans objet (partie finie, bagage inconnu, déjà au trottoir). */
     data object Ignored : MoveResult
 }

@@ -1,112 +1,144 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_title">Gare\nPagaille</string>
+    <string name="app_title">Coffre du\ntaxi-brousse</string>
     <string name="back">Retour</string>
 
     <!-- Accueil -->
     <string name="home_resume">Reprendre le niveau %1$d</string>
-    <string name="home_daily_locked">Départ du jour dès le niveau %1$d</string>
-    <string name="home_daily_done">Départ du jour réussi</string>
-    <string name="home_daily_pitch">Un casse-tête par jour, le même pour tous</string>
+    <string name="home_daily_locked">Chargement du jour dès le niveau %1$d</string>
+    <string name="home_daily_done">Chargement du jour réussi</string>
+    <string name="home_daily_pitch">Un coffre par jour, le même pour tous</string>
     <plurals name="stars">
         <item quantity="one">%1$d étoile</item>
         <item quantity="other">%1$d étoiles</item>
     </plurals>
     <plurals name="chest_in">
-        <item quantity="one">Coffre dans %1$d niveau</item>
-        <item quantity="other">Coffre dans %1$d niveaux</item>
+        <item quantity="one">Tampon dans %1$d niveau</item>
+        <item quantity="other">Tampon dans %1$d niveaux</item>
     </plurals>
     <plurals name="streak">
         <item quantity="one">%1$d jour de suite</item>
         <item quantity="other">%1$d jours de suite</item>
     </plurals>
 
-    <!-- Gares de la route -->
-    <string name="stage_0">Gare du Marché</string>
-    <string name="stage_1">Gare du Fleuve</string>
-    <string name="stage_2">Gare des Collines</string>
-    <string name="stage_3">Gare du Port</string>
-    <string name="stage_4">Gare du Stade</string>
-    <string name="stage_5">Grande Gare</string>
+    <!-- Étapes de la route -->
+    <string name="stage_0">Le marché du matin</string>
+    <string name="stage_1">Le bord du fleuve</string>
+    <string name="stage_2">La route des collines</string>
+    <string name="stage_3">La piste rouge</string>
+    <string name="stage_4">Le grand carrefour</string>
+    <string name="stage_5">Le village natal</string>
 
-    <!-- Destinations -->
-    <string name="dest_plage">Plage</string>
-    <string name="dest_marche">Marché</string>
-    <string name="dest_montagne">Montagne</string>
-    <string name="dest_village">Village</string>
-    <string name="dest_port">Port</string>
-    <string name="dest_ville">Ville</string>
-    <string name="dest_stade">Stade</string>
+    <!-- Bagages -->
+    <string name="kind_valise">Valise</string>
+    <string name="kind_sac">Sac</string>
+    <string name="kind_bananes">Régime de bananes</string>
+    <string name="kind_natte">Natte roulée</string>
+    <string name="kind_carton">Carton</string>
+    <string name="kind_fragile">Colis fragile</string>
+    <string name="kind_poulet">Poulet</string>
+    <string name="kind_bidon">Bidon lourd</string>
+    <plurals name="piece_label">
+        <item quantity="one">%1$s, %2$d case</item>
+        <item quantity="other">%1$s, %2$d cases</item>
+    </plurals>
+    <string name="piece_waiting">sur le trottoir</string>
+    <string name="piece_selected">choisi, touche encore pour le tourner</string>
+    <string name="piece_placed">dans le taxi</string>
+    <string name="piece_advised">conseillé</string>
+    <string name="cell_label">Case %1$d, %2$d</string>
+    <string name="cell_galerie">galerie</string>
+    <string name="cell_coffre">coffre</string>
+    <string name="cell_window">coffre, contre la fenêtre</string>
+    <string name="cell_free">libre</string>
+    <string name="cell_taken">occupée : %1$s</string>
+    <string name="loading">Tonton Bouc prépare les bagages…</string>
 
     <!-- Partie -->
     <string name="game_level">Niveau %1$d</string>
-    <string name="game_daily">Départ du jour</string>
+    <string name="game_daily">Chargement du jour</string>
     <string name="game_hard">Niveau corsé</string>
     <string name="game_beyond">Au-delà de la route</string>
     <string name="game_pause">Pause</string>
-    <string name="game_remaining_short">en file</string>
+    <string name="game_remaining_short">à caser</string>
     <plurals name="game_remaining">
-        <item quantity="one">%1$d voyageur dans la file</item>
-        <item quantity="other">%1$d voyageurs dans la file</item>
+        <item quantity="one">%1$d bagage à caser</item>
+        <item quantity="other">%1$d bagages à caser</item>
     </plurals>
-    <plurals name="bus_label">
-        <item quantity="one">Minibus %1$s, %2$d place</item>
-        <item quantity="other">Minibus %1$s, %2$d places</item>
-    </plurals>
-    <string name="bus_free">la voie est libre</string>
-    <string name="bus_blocked">bloqué</string>
-    <string name="bus_advised">conseillé</string>
     <string name="tool_undo">Annuler</string>
     <string name="tool_hint">Indice</string>
-    <string name="tool_restart">Rejouer</string>
+    <string name="tool_restart">Vider</string>
 
     <!-- Bandeau de conseil -->
-    <string name="lesson_tap">Touche le minibus : il file au quai.</string>
-    <string name="lesson_blocked">Un minibus sort droit devant lui. Dégage d’abord sa voie.</string>
-    <string name="lesson_queue">Les voyageurs montent dans l’ordre de la file. Sors le bon minibus.</string>
+    <string name="lesson_drag">Fais glisser la valise dans le coffre.</string>
+    <string name="lesson_rotate">Touche deux fois un bagage pour le tourner, puis pose-le.</string>
     <string name="lesson_undo">Un doute ? Annuler est gratuit et sans limite.</string>
-    <string name="hint_board">La tête de file l’attend : destination %1$s.</string>
-    <string name="hint_frees">Il barre la voie du minibus %1$s.</string>
-    <string name="hint_prepare">Sors-le d’avance : le quai a de la place.</string>
-    <string name="hint_none">Rien à conseiller ici : à toi de choisir.</string>
-    <string name="dead_end">Plus moyen de gagner d’ici. Annule un coup !</string>
-    <string name="blocked_bus">Bloqué : le minibus qui clignote barre sa voie.</string>
-    <string name="blocked_stall">Bloqué : un étal barre sa voie.</string>
-    <string name="quay_last">Plus qu’une place au quai !</string>
+    <string name="lesson_galerie">La galerie du toit compte aussi : la natte y tient.</string>
+    <string name="lesson_fragile">Le colis fragile voyage tout en haut : rien ne doit l’écraser.</string>
+    <string name="lesson_poulet">Le poulet voyage contre une fenêtre, pour respirer.</string>
+    <string name="lesson_lourd">Le bidon est lourd : au plancher du coffre, jamais sur le toit.</string>
+    <string name="lesson_malles">Les grosses malles arrivent : case-les en premier.</string>
+    <string name="refused_choose">Choisis d’abord un bagage sur le trottoir.</string>
+    <string name="refused_out">Ça dépasse : tout doit tenir dans le coffre ou sur la galerie.</string>
+    <string name="refused_overlap">La place est déjà prise.</string>
+    <string name="refused_fragile">Fragile : il se pose tout en haut, rien au-dessus de lui.</string>
+    <string name="refused_poulet">Le poulet doit respirer : contre une fenêtre du coffre.</string>
+    <string name="refused_lourd">Trop lourd pour le toit : au plancher du coffre.</string>
+    <string name="rule_fragile">Colis fragile : tout en haut, rien au-dessus.</string>
+    <string name="rule_poulet">Poulet : contre une fenêtre du coffre.</string>
+    <string name="rule_lourd">Bidon lourd : posé sur le plancher du coffre.</string>
+    <string name="hint_only_fit">Ce recoin n’accepte que lui : %1$s.</string>
+    <string name="hint_rule">%1$s a sa règle, ses places sont comptées : case-le d’abord.</string>
+    <string name="hint_biggest">Les gros d’abord : %1$s ici laisse la place aux petits.</string>
+    <string name="hint_tight">Remplis le coin le plus serré : %1$s y entre juste.</string>
+    <string name="hint_remove">Cette pose mène à l’impasse : reprends %1$s.</string>
+    <string name="hint_restart">Ce chargement ne mène nulle part : vide le taxi et recommence.</string>
+    <string name="hint_none">Rien à conseiller ici : à toi de jouer.</string>
+    <string name="dead_end">Plus moyen de tout caser d’ici. Annule ou reprends un bagage !</string>
     <string name="upcoming">Niveau %1$d : %2$s</string>
-    <string name="feature_long_bus">les minibus longs, à six places</string>
-    <string name="feature_stalls">les étals qui barrent la cour</string>
-    <string name="feature_mystery">les voyageurs mystère</string>
+    <string name="feature_fragile">les colis fragiles</string>
+    <string name="feature_poulet">les poulets</string>
+    <string name="feature_lourd">les bidons lourds</string>
+    <string name="feature_malles">les grosses malles</string>
 
     <!-- Pause -->
     <string name="pause_title">Pause</string>
-    <string name="pause_saved">Ta partie est gardée, coup par coup.</string>
+    <string name="pause_saved">Ta partie est gardée, geste par geste.</string>
     <string name="pause_resume">Reprendre</string>
     <string name="pause_restart">Recommencer</string>
     <string name="pause_home">Accueil</string>
 
     <!-- Victoire -->
-    <string name="win_title_0">Bon voyage !</string>
-    <string name="win_title_1">Gare dégagée !</string>
+    <string name="win_title_0">Coffre bouclé !</string>
+    <string name="win_title_1">Tout est casé !</string>
     <string name="win_title_2">En route !</string>
-    <string name="win_title_3">Chef de gare !</string>
-    <string name="win_title_4">Complet !</string>
-    <string name="win_title_5">Ça roule !</string>
-    <string name="win_title_6">Tous à bord !</string>
-    <string name="win_title_7">Départ parfait !</string>
-    <string name="win_praise_3">Sans aide ni retour en arrière : parfait.</string>
-    <string name="win_praise_2">Sans un seul indice : bien joué.</string>
-    <string name="win_praise_1">Tout le monde est parti, avec un coup de pouce.</string>
-    <string name="win_chest_open">Coffre ouvert ! Le tampon « %1$s » rejoint ton carnet.</string>
+    <string name="win_title_3">Chargement parfait !</string>
+    <string name="win_title_4">Ça tient !</string>
+    <string name="win_title_5">Bon voyage !</string>
+    <string name="win_title_6">As du coffre !</string>
+    <string name="win_title_7">Pas une case perdue !</string>
+    <plurals name="win_praise_3">
+        <item quantity="one">%1$d bagage casé en %2$d gestes, sans aucune aide.</item>
+        <item quantity="other">%1$d bagages casés en %2$d gestes, sans aucune aide.</item>
+    </plurals>
+    <plurals name="win_praise_2">
+        <item quantity="one">%1$d bagage casé sans un seul indice.</item>
+        <item quantity="other">%1$d bagages casés sans un seul indice.</item>
+    </plurals>
+    <plurals name="win_praise_1">
+        <item quantity="one">%1$d bagage casé, avec un coup de pouce.</item>
+        <item quantity="other">%1$d bagages casés, avec un coup de pouce.</item>
+    </plurals>
+    <string name="win_chest_open">Étape bouclée ! Le tampon « %1$s » rejoint ton carnet.</string>
     <string name="win_unlock">Au prochain niveau : %1$s.</string>
     <string name="win_continue">Continuer</string>
 
     <!-- Échec -->
-    <string name="lost_quay_title">Quai plein !</string>
-    <string name="lost_quay_text">Aucun minibus à quai ne va où veut aller la tête de file.</string>
-    <string name="lost_stuck_title">Tout est coincé !</string>
-    <string name="lost_stuck_text">Plus aucun minibus ne peut sortir de la cour.</string>
-    <string name="lost_undo">Annuler le dernier coup</string>
+    <string name="lost_room_title">Plus de place !</string>
+    <string name="lost_room_text">Il ne reste aucune place possible pour : %1$s.</string>
+    <string name="lost_hole_title">Un trou perdu !</string>
+    <string name="lost_hole_text">Ce trou est trop petit pour le plus petit bagage qui reste.</string>
+    <string name="lost_undo">Annuler le dernier geste</string>
     <string name="lost_restart">Recommencer</string>
 
     <!-- Réglages -->
@@ -115,9 +147,9 @@
     <string name="settings_sfx">Bruitages</string>
     <string name="settings_haptics">Vibrations</string>
     <string name="how_title">Comment jouer</string>
-    <string name="how_1">Touche un minibus : s’il a la voie libre devant lui, il va se garer au quai.</string>
-    <string name="how_2">Le voyageur en tête de file monte dans le minibus de sa destination. Un minibus plein s’en va.</string>
-    <string name="how_3">Si le quai est plein et que personne ne peut monter, c’est perdu : garde toujours une place.</string>
+    <string name="how_1">Fais glisser chaque bagage du trottoir dans le coffre ou sur la galerie. Le fantôme te montre où il tombera avant que tu lâches.</string>
+    <string name="how_2">Touche deux fois un bagage pour le tourner. Touche un bagage posé pour le reprendre.</string>
+    <string name="how_3">Fragile tout en haut, poulet contre une fenêtre, bidon sur le plancher du coffre. Il faut tout caser, sans trou.</string>
     <string name="how_4">Annuler, l’indice et recommencer sont gratuits et sans limite.</string>
     <string name="settings_fair">Ici, pas de pub imposée, pas de vies, pas d’attente, pas de compte. Tout se joue hors connexion.</string>
     <string name="settings_reset">Effacer ma progression</string>

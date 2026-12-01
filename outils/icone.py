@@ -3,8 +3,9 @@
 
     python3 outils/icone.py     # régénère les icônes Android et iOS (déterministe)
 
-L'icône est le visage de Zémi, le minibus mascotte (le même dessin que dans le jeu, voir
-ui/components/Mascot.kt) : pas de texte, lisible à 48 px. `--saison` ajoute la variante de fin d'année.
+L'icône est le visage de Tonton Bouc, le bouc chauffeur mascotte, en très gros plan (le même dessin que
+dans le jeu, voir ui/components/Mascot.kt) : pas de texte, lisible à 48 px, sur un fond soleil couchant.
+La variante de saison (fin d'année) lui met un bonnet rouge à pompon.
 """
 import json
 import pathlib
@@ -19,65 +20,73 @@ RES = ROOT / "androidApp/src/main/res"
 IOS = ROOT / "iosApp/iosApp/Assets.xcassets"
 VITRINE = ROOT / "vitrine"
 
-INK = "#4A2B1A"
-GLASS = "#23344A"
-BODY = "#FFC62E"
-BODY_DARK = "#C98A06"
-ACTION = "#0E9384"
-ACTION_LIGHT = "#3CC9B8"
-SAND = "#F7EAD2"
+INK = "#3B2314"
+FUR = "#EFE2CC"
+FUR_DARK = "#A9855E"
+MUZZLE = "#FBF4E8"
+HORN = "#D9C29A"
+HORN_DARK = "#8C6E4C"
+CAP = "#3B2A20"
+STRIPE = "#2E8A57"
+SUN = "#FFC23A"
+SUN_DEEP = "#D98A0B"
+SUN_LIGHT = "#FFE08A"
+CREAM = "#FBF0DA"
 
 
-def zemi(saison: bool = False) -> str:
-    """Zémi dans un repère de 100 x 100 (mêmes cotes que Mascot.kt, humeur joyeuse)."""
-    bundles = (
-        '<rect x="24" y="9" width="20" height="15" rx="5" fill="#45ADF7"/>'
-        '<rect x="42" y="4" width="22" height="20" rx="6" fill="#F06BB0"/>'
-        '<rect x="62" y="11" width="15" height="13" rx="5" fill="#1E9450"/>'
-        f'<path d="M26 16H42M53 5V23" stroke="{INK}" stroke-width="1.6" stroke-linecap="round"/>'
+def bouc(saison: bool = False) -> str:
+    """Tonton Bouc dans un repère de 100 x 100 (mêmes cotes que Mascot.kt, humeur joyeuse), sans le volant."""
+    horns = "".join(
+        f'<path d="M{50 + d * 12} 26Q{50 + d * 30} 20 {50 + d * 33} 6" stroke="{HORN_DARK}" stroke-width="8.500" fill="none" stroke-linecap="round"/>'
+        f'<path d="M{50 + d * 12} 26Q{50 + d * 30} 20 {50 + d * 33} 6" stroke="{HORN}" stroke-width="6" fill="none" stroke-linecap="round"/>'
+        for d in (-1, 1)
     )
-    if saison:
-        bundles = (
-            '<rect x="24" y="9" width="20" height="15" rx="3" fill="#AE1D24"/>'
-            '<rect x="42" y="4" width="22" height="20" rx="3" fill="#1E9450"/>'
-            '<rect x="62" y="11" width="15" height="13" rx="3" fill="#F06BB0"/>'
-            '<path d="M34 9V24M24 16H44M53 4V24M42 13H64M69.500 11V24M62 17H77" stroke="#FFF3C4" stroke-width="2.200"/>'
-            '<path d="M49 4c-3-5-9-1-4 1.500M57 4c3-5 9-1 4 1.500" stroke="#FFF3C4" stroke-width="2" fill="none" stroke-linecap="round"/>'
-        )
+    ears = "".join(
+        f'<g transform="rotate({d * 18} {50 + d * 28} 46)">'
+        f'<ellipse cx="{50 + d * 28}" cy="46" rx="12" ry="6" fill="{FUR_DARK}"/>'
+        f'<ellipse cx="{50 + d * 28}" cy="46" rx="9" ry="3.500" fill="#E9B9A0"/></g>'
+        for d in (-1, 1)
+    )
     eyes = "".join(
-        f'<circle cx="{x}" cy="67" r="9.500" fill="{BODY_DARK}"/><circle cx="{x}" cy="67" r="8" fill="#fff"/>'
-        f'<circle cx="{x}" cy="67" r="4.200" fill="{INK}"/><circle cx="{x - 1.6}" cy="65.200" r="1.500" fill="#fff"/>'
-        for x in (30, 70)
+        f'<circle cx="{x}" cy="43" r="6.200" fill="#fff"/><circle cx="{x}" cy="43.500" r="3.400" fill="{INK}"/>'
+        f'<circle cx="{x - 1.2}" cy="42" r="1.200" fill="#fff"/>'
+        for x in (40, 60)
     )
-    garland = ""
     if saison:
-        garland = "".join(
-            f'<circle cx="{22 + i * 8}" cy="{55.8 + (1.6 if i % 2 else 0)}" r="1.700" fill="{c}"/>'
-            for i, c in enumerate(("#F06BB0", "#FFF3C4", "#45ADF7", "#FFF3C4", "#F07A1C", "#FFF3C4", "#3CC9B8", "#FFF3C4"))
+        cap = (
+            '<path d="M29 28Q31 6 54 8Q70 9 74 18L66 14Q60 20 71 28Z" fill="#C0392B"/>'
+            f'<rect x="27" y="23" width="46" height="7" rx="3.500" fill="#fff"/>'
+            '<circle cx="70" cy="15" r="4.500" fill="#fff"/>'
+        )
+    else:
+        cap = (
+            f'<rect x="29" y="13" width="42" height="15" rx="7" fill="{CAP}"/>'
+            f'<rect x="29" y="23" width="42" height="4" rx="1.500" fill="{STRIPE}"/>'
+            f'<rect x="27" y="27" width="46" height="4.500" rx="2.200" fill="{INK}"/>'
+            f'<circle cx="50" cy="19" r="3.600" fill="{SUN_DEEP}"/><circle cx="50" cy="19" r="2.600" fill="{SUN}"/>'
         )
     return (
-        '<ellipse cx="50" cy="92.500" rx="36" ry="4.500" fill="#301808" opacity=".2"/>'
-        f'<rect x="20" y="78" width="14" height="13" rx="4" fill="{GLASS}"/><rect x="66" y="78" width="14" height="13" rx="4" fill="{GLASS}"/>'
-        + bundles
-        + f'<rect x="18" y="22" width="64" height="5" rx="2.500" fill="{INK}"/>'
-        f'<rect x="12" y="25" width="76" height="62" rx="16" fill="{BODY_DARK}"/>'
-        f'<rect x="14.500" y="27.500" width="71" height="55" rx="14" fill="{BODY}"/>'
-        '<rect x="19" y="30.500" width="30" height="3" rx="1.500" fill="#fff" opacity=".35"/>'
-        f'<rect x="20" y="34" width="60" height="21" rx="8" fill="{GLASS}"/>'
-        '<path d="M29 51L40 38" stroke="#fff" stroke-width="3.500" stroke-linecap="round" opacity=".3"/>'
-        '<path d="M37 51L46 40" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".2"/>'
-        + garland
+        horns
+        + ears
+        + f'<rect x="27" y="23" width="46" height="56" rx="23" fill="{FUR_DARK}"/>'
+        f'<rect x="29" y="25" width="42" height="52" rx="21" fill="{FUR}"/>'
+        f'<ellipse cx="50" cy="64" rx="16" ry="12" fill="{MUZZLE}"/>'
+        f'<path d="M43 74Q50 96 57 74Z" fill="#F6EEDD" stroke="{FUR_DARK}" stroke-width="1.200"/>'
+        f'<ellipse cx="46.250" cy="57.200" rx="1.750" ry="1.200" fill="{INK}"/>'
+        f'<ellipse cx="53.750" cy="57.200" rx="1.750" ry="1.200" fill="{INK}"/>'
+        '<ellipse cx="35" cy="58.500" rx="4" ry="2.500" fill="#F0782A" opacity=".33"/>'
+        '<ellipse cx="65" cy="58.500" rx="4" ry="2.500" fill="#F0782A" opacity=".33"/>'
         + eyes
-        + f'<path d="M43 68Q50 76 57 68" stroke="{INK}" stroke-width="2.800" fill="none" stroke-linecap="round"/>'
-        f'<rect x="15" y="80" width="70" height="6.500" rx="3.200" fill="{INK}"/>'
+        + f'<path d="M43 63Q50 71 57 63" stroke="{INK}" stroke-width="2.400" fill="none" stroke-linecap="round"/>'
+        + cap
     )
 
 
 def fond(shape: str) -> str:
-    """Fond turquoise en dégradé, avec un halo clair derrière Zémi."""
+    """Fond soleil couchant en dégradé, avec un halo clair derrière Tonton Bouc."""
     return (
         '<defs><radialGradient id="g" cx="50%" cy="42%" r="70%">'
-        f'<stop offset="0" stop-color="{ACTION_LIGHT}"/><stop offset="1" stop-color="{ACTION}"/></radialGradient></defs>'
+        f'<stop offset="0" stop-color="{SUN_LIGHT}"/><stop offset="1" stop-color="{SUN_DEEP}"/></radialGradient></defs>'
         + shape
     )
 
@@ -87,9 +96,9 @@ def svg(inner: str) -> str:
 
 
 def pose(scale: float, saison: bool = False, dy: float = 0.0) -> str:
-    """Zémi centré, à l'échelle [scale] du canevas."""
+    """Tonton Bouc centré, à l'échelle [scale] du canevas."""
     off = 50 * (1 - scale)
-    return f'<g transform="translate({off} {off + dy}) scale({scale})">{zemi(saison)}</g>'
+    return f'<g transform="translate({off} {off + dy}) scale({scale})">{bouc(saison)}</g>'
 
 
 def icone(saison: bool = False) -> str:
@@ -97,7 +106,7 @@ def icone(saison: bool = False) -> str:
 
 
 def premier_plan() -> str:
-    """Icône adaptative : Zémi dans la zone sûre (66 % du canevas), fond fourni par le système."""
+    """Icône adaptative : Tonton Bouc dans la zone sûre (66 % du canevas), fond fourni par le système."""
     return svg(pose(0.56, dy=0.8))
 
 
@@ -106,7 +115,7 @@ def arriere_plan() -> str:
 
 
 def demarrage() -> str:
-    """Écran de démarrage du système : Zémi seul, dans le disque central du canevas."""
+    """Écran de démarrage du système : Tonton Bouc seul, dans le disque central du canevas."""
     return svg(pose(0.5, dy=0.8))
 
 
@@ -129,7 +138,7 @@ def rendre(jobs: list[tuple[str, int, pathlib.Path]]) -> None:
             if out.suffix == ".webp":
                 image.save(out, "WEBP", quality=92, method=6)
             elif out.name.startswith("AppIcon"):
-                flat = Image.new("RGB", image.size, ACTION)
+                flat = Image.new("RGB", image.size, SUN_DEEP)
                 flat.paste(image, mask=image.split()[3])
                 flat.save(out, "PNG", optimize=True)
             else:
