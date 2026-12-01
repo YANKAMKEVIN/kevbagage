@@ -2,6 +2,7 @@ package dev.kevin.kevbagage.data.save
 
 import dev.kevin.kevbagage.domain.model.DailyProgress
 import dev.kevin.kevbagage.domain.model.GameSettings
+import dev.kevin.kevbagage.domain.model.Move
 import dev.kevin.kevbagage.domain.model.Progress
 import dev.kevin.kevbagage.domain.session.SavedRun
 import dev.kevin.kit.save.Lenient
@@ -24,7 +25,7 @@ object ProgressFormat : SaveFormat<Progress> {
     override val migrations: Map<Int, (JsonObject) -> JsonObject> = emptyMap()
 
     private const val MAX_LEVEL = 100_000L
-    private const val MAX_MOVES = 60
+    private const val MAX_MOVES = 400
     private const val MAX_COUNT = 9_999L
     private const val MAX_DAY = 1_000_000L
     private const val MAX_WRITES = 1_000_000_000_000L
@@ -66,13 +67,16 @@ object ProgressFormat : SaveFormat<Progress> {
 
     private fun run(e: JsonElement?): SavedRun? {
         val o = e as? JsonObject ?: return null
-        val moves = (o["moves"] as? JsonArray)?.mapNotNull { Lenient.integer(it)?.toInt()?.takeIf { id -> id in 0 until MAX_MOVES } }
-        if (moves.isNullOrEmpty() || moves.size > MAX_MOVES) return null
-        return SavedRun(
-            moves = moves,
-            undos = Lenient.int(o["undos"], 0, MAX_COUNT, 0).toInt(),
-            hints = Lenient.int(o["hints"], 0, MAX_COUNT, 0).toInt(),
-        )
+        val codes = Move.RANGE.first.toLong()..Move.RANGE.last.toLong()
+        val moves = (o["moves"] as? JsonArray)?.mapNotNull { Lenient.integer(it)?.takeIf { code -> code in codes }?.toInt() }
+        if (moves == null || moves.size > MAX_MOVES) return null
+        val run =
+            SavedRun(
+                moves = moves,
+                undos = Lenient.int(o["undos"], 0, MAX_COUNT, 0).toInt(),
+                hints = Lenient.int(o["hints"], 0, MAX_COUNT, 0).toInt(),
+            )
+        return run.takeUnless { it.blank }
     }
 
     override fun encode(data: Progress): String =

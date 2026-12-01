@@ -1,75 +1,133 @@
 package dev.kevin.kevbagage.domain.model
 
-/** Sens de marche d'un minibus dans la cour (y vers le bas). */
-enum class Dir(
-    val dx: Int,
-    val dy: Int,
+import dev.kevin.kevbagage.domain.rules.LevelIndex
+
+/** Les deux endroits où l'on charge : le coffre (à l'arrière, sous le toit) et la galerie (sur le toit). */
+enum class Zone { COFFRE, GALERIE }
+
+/** La contrainte que porte un bagage. Chacune a son symbole à l'écran : jamais la couleur seule. */
+enum class Tag {
+    NONE,
+
+    /** Rien ne doit pouvoir se poser dessus : toutes ses cases du haut touchent le toit. */
+    FRAGILE,
+
+    /** La cage du poulet doit toucher une case de fenêtre. */
+    POULET,
+
+    /** Le bidon lourd voyage dans le coffre, posé sur le plancher. */
+    LOURD,
+}
+
+/** L'allure d'un bagage (dessin et couleur) ; les trois derniers portent une contrainte. */
+enum class Kind(
+    val tag: Tag,
 ) {
-    N(0, -1),
-    E(1, 0),
-    S(0, 1),
-    W(-1, 0),
+    VALISE(Tag.NONE),
+    SAC(Tag.NONE),
+    BANANES(Tag.NONE),
+    NATTE(Tag.NONE),
+    CARTON(Tag.NONE),
+    FRAGILE(Tag.FRAGILE),
+    POULET(Tag.POULET),
+    BIDON(Tag.LOURD),
     ;
 
-    val horizontal: Boolean get() = dx != 0
+    companion object {
+        val PLAIN: List<Kind> = entries.filter { it.tag == Tag.NONE }
+
+        fun of(tag: Tag): Kind = entries.first { it.tag == tag }
+    }
 }
 
-/** Destinations : chacune a sa couleur ET son pictogramme (jamais la couleur seule). */
-enum class Dest { PLAGE, MARCHE, MONTAGNE, VILLAGE, PORT, VILLE, STADE }
-
-data class Cell(
-    val x: Int,
-    val y: Int,
-)
-
-/**
- * Un minibus garé dans la cour : il occupe [len] cases à partir de ([x], [y]) (coin haut-gauche),
- * et roule tout droit dans le sens [dir] jusqu'à sortir de la cour.
- */
-data class Bus(
+/** Un bagage : sa forme, son allure, et la rotation sous laquelle il attend sur le trottoir. */
+data class Piece(
     val id: Int,
-    val x: Int,
-    val y: Int,
-    val len: Int,
-    val dir: Dir,
-    val dest: Dest,
+    val shape: Shape,
+    val kind: Kind,
+    val startRot: Int = 0,
 ) {
-    /** Deux places par case : 4 pour un minibus, 6 pour un car. */
-    val seats: Int get() = len * SEATS_PER_CELL
-
-    fun cells(): List<Cell> = List(len) { i -> if (dir.horizontal) Cell(x + i, y) else Cell(x, y + i) }
-
-    /** Case de l'avant (côté du sens de marche). */
-    fun front(): Cell =
-        when (dir) {
-            Dir.E -> Cell(x + len - 1, y)
-            Dir.S -> Cell(x, y + len - 1)
-            Dir.N, Dir.W -> Cell(x, y)
-        }
-
-    companion object {
-        const val SEATS_PER_CELL = 2
-    }
+    val tag: Tag get() = kind.tag
 }
 
 /**
- * Un niveau : la cour ([width] x [height]) et ses minibus, les étals qui gênent ([blocks]),
- * la file des voyageurs (dans l'ordre) et le nombre de places à quai ([slots]).
- * Si [mystery], seuls les premiers voyageurs de la file montrent leur destination.
+ * Le taxi-brousse vu de côté, dessiné en lignes de caractères : `G` une case de galerie, `C` une case de
+ * coffre, `W` une case de coffre contre la fenêtre, `.` hors chargement (toit, habitacle, vide).
+ * Les lignes de galerie viennent en haut, puis une ligne de toit, puis le coffre à côté de l'habitacle.
  */
-data class Level(
-    val width: Int,
-    val height: Int,
-    val buses: List<Bus>,
-    val queue: List<Dest>,
-    val slots: Int,
-    val blocks: Set<Cell> = emptySet(),
-    val mystery: Boolean = false,
+data class Board(
+    val rows: List<String>,
 ) {
-    val dests: List<Dest> get() = buses.map { it.dest }.distinct().sortedBy { it.ordinal }
+    val width: Int = rows.firstOrNull()?.length ?: 0
+    val height: Int = rows.size
+
+    init {
+        require(rows.all { it.length == width }) { "Lignes de longueurs différentes" }
+        require(rows.all { row -> row.all { it in LEGEND } }) { "Caractère inconnu" }
+    }
+
+    fun zone(
+        x: Int,
+        y: Int,
+    ): Zone? {
+        if (x !in 0 until width || y !in 0 until height) return null
+        return when (rows[y][x]) {
+            'G' -> Zone.GALERIE
+            'C', 'W' -> Zone.COFFRE
+            else -> null
+        }
+    }
+
+    fun inside(
+        x: Int,
+        y: Int,
+    ): Boolean = zone(x, y) != null
+
+    fun isWindow(
+        x: Int,
+        y: Int,
+    ): Boolean = x in 0 until width && y in 0 until height && rows[y][x] == 'W'
+
+    /** Case sous le toit (ou sous le ciel, sur la galerie) : rien ne peut s'y poser dessus. */
+    fun isCeiling(
+        x: Int,
+        y: Int,
+    ): Boolean = inside(x, y) && !inside(x, y - 1)
+
+    /** Case du coffre posée sur le plancher. */
+    fun isFloor(
+        x: Int,
+        y: Int,
+    ): Boolean = zone(x, y) == Zone.COFFRE && !inside(x, y + 1)
+
+    /** Les cases de chargement, ligne par ligne. */
+    val cells: List<Cell> by lazy { (0 until height).flatMap { y -> (0 until width).filter { inside(it, y) }.map { Cell(it, y) } } }
+
+    /** Première ligne de toit (aucune case de chargement), sous les lignes de galerie. */
+    val roofRow: Int by lazy { (0 until height).firstOrNull { y -> (0 until width).none { inside(it, y) } } ?: 0 }
+
+    fun bit(
+        x: Int,
+        y: Int,
+    ): Int = y * width + x
 
     companion object {
-        /** Voyageurs dont la destination reste visible en tête d'une file « mystère ». */
-        const val MYSTERY_VISIBLE = 4
+        const val LEGEND = ".CWG"
+
+        /** Au plus 64 cases : une grille tient dans un `Long`. */
+        const val MAX_CELLS = 64
+
+        fun of(vararg rows: String): Board = Board(rows.toList())
     }
+}
+
+/** Un niveau : le taxi et les bagages à caser, tous, sans laisser un trou. */
+data class Level(
+    val board: Board,
+    val pieces: List<Piece>,
+) {
+    /** Index précalculé des poses possibles, partagé entre les règles et le solveur. */
+    internal val index: LevelIndex by lazy { LevelIndex(this) }
+
+    val tags: Set<Tag> get() = pieces.map { it.tag }.toSet() - Tag.NONE
 }

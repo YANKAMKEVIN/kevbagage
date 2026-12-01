@@ -1,81 +1,83 @@
 package dev.kevin.kevbagage.domain
 
-import dev.kevin.kevbagage.BLOCKED_PAIR
-import dev.kevin.kevbagage.THREE_FREE
+import dev.kevin.kevbagage.LOADED
+import dev.kevin.kevbagage.domain.campaign.LevelCodec
+import dev.kevin.kevbagage.domain.generator.Bodies
 import dev.kevin.kevbagage.domain.generator.Difficulty
 import dev.kevin.kevbagage.domain.generator.GenParams
 import dev.kevin.kevbagage.domain.generator.LevelGenerator
-import dev.kevin.kevbagage.domain.model.Dir
-import dev.kevin.kevbagage.domain.model.Level
+import dev.kevin.kevbagage.domain.model.Board
+import dev.kevin.kevbagage.domain.model.Tag
 import dev.kevin.kevbagage.domain.rules.Rules
 import dev.kevin.kevbagage.domain.solver.Solver
 import dev.kevin.kevbagage.domain.solver.Verdict
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
-import kotlin.test.assertFalse
-import kotlin.test.assertNotEquals
+import kotlin.test.assertNotNull
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
 class GeneratorTest {
-    private val params = GenParams(6, 6, buses = 9, dests = 4, slots = 4, window = 3, longRatio = 0.3, stalls = 2, minLayers = 2)
+    private val params = GenParams(Bodies.LONG, 3, 4, fragile = 1, poulet = 1, lourd = 1)
 
     @Test
     fun `meme graine meme niveau`() {
         assertEquals(LevelGenerator.generate(params, 42), LevelGenerator.generate(params, 42))
-        assertNotEquals(LevelGenerator.generate(params, 42), LevelGenerator.generate(params, 43))
     }
 
     @Test
-    fun `les niveaux generes sont coherents et gagnables`() {
-        for (seed in 1L..60L) {
-            val level = LevelGenerator.generate(params, seed)
+    fun `chaque niveau genere est coherent gagnable et respecte ses contraintes`() {
+        for (seed in 0L until 30L) {
+            val level = assertNotNull(LevelGenerator.generate(params, seed), "graine $seed")
             assertNull(Rules.validate(level), "graine $seed")
-            assertEquals(params.buses, level.buses.size)
-            assertEquals(params.stalls, level.blocks.size)
-            assertEquals(params.dests, level.dests.size)
-            assertTrue(LevelGenerator.layers(level) >= 1)
             assertEquals(Verdict.WINNABLE, Solver.solve(Rules.initial(level)).verdict, "graine $seed")
+            assertEquals(setOf(Tag.FRAGILE, Tag.POULET, Tag.LOURD), level.tags, "graine $seed")
+            assertTrue(level.pieces.all { it.shape.size in 3..4 }, "graine $seed")
+            assertTrue(level.board in Bodies.LONG)
         }
     }
 
     @Test
-    fun `le mystere et le nombre de places suivent les parametres`() {
-        val level = LevelGenerator.generate(params.copy(mystery = true, slots = 5, window = 5), 3)
-        assertTrue(level.mystery)
-        assertEquals(5, level.slots)
+    fun `sans rotation les bagages attendent droits`() {
+        val flat = GenParams(Bodies.SMALL, 2, 3, turned = false)
+        repeat(10) { seed -> assertTrue(LevelGenerator.generate(flat, seed.toLong())!!.pieces.all { it.startRot == 0 }) }
     }
 
     @Test
-    fun `les parametres impossibles sont refuses`() {
-        assertFailsWith<IllegalArgumentException> { LevelGenerator.generate(params.copy(window = 9), 1) }
-        assertFailsWith<IllegalArgumentException> { LevelGenerator.generate(params.copy(dests = 0), 1) }
-        assertFailsWith<IllegalStateException> { LevelGenerator.generate(params.copy(width = 3, height = 3, buses = 12), 1) }
+    fun `la generation est bornee et peut renoncer`() {
+        // Aucun bagage de 4 cases ne remplit un coffre de 3.
+        assertNull(LevelGenerator.generate(GenParams(listOf(Board.of("CCC")), 4, 4), 1))
+        // Pas de fenêtre : aucun poulet possible.
+        assertNull(LevelGenerator.generate(GenParams(listOf(Board.of("CC", "CC")), 2, 2, poulet = 1), 1, attempts = 5))
+        assertFailsWith<IllegalArgumentException> { LevelGenerator.generate(GenParams(Bodies.SMALL, 3, 2), 1) }
     }
 
     @Test
-    fun `les couches comptent les vagues de sortie`() {
-        assertEquals(2, LevelGenerator.layers(BLOCKED_PAIR))
-        assertEquals(1, LevelGenerator.layers(THREE_FREE))
-        assertEquals(0, LevelGenerator.layers(Level(3, 3, emptyList(), emptyList(), 2)))
-        val faceToFace =
-            BLOCKED_PAIR.copy(buses = listOf(BLOCKED_PAIR.buses[0], BLOCKED_PAIR.buses[1].copy(x = 2, y = 2, dir = Dir.W)))
-        assertEquals(0, LevelGenerator.layers(faceToFace))
+    fun `toutes les silhouettes tiennent dans la grille et ont un toit`() {
+        val all = Bodies.SMALL + Bodies.MEDIUM + Bodies.TALL + Bodies.LONG + Bodies.LARGE + Bodies.HUGE
+        all.forEach { b ->
+            assertTrue(b.width <= 7 && b.height <= 7 && b.width * b.height <= Board.MAX_CELLS, b.rows.toString())
+            assertTrue(b.roofRow > 0, b.rows.toString())
+            assertTrue(b.cells.any { b.isWindow(it.x, it.y) }, b.rows.toString())
+        }
     }
 
     @Test
-    fun `rejouer une suite de coups dit si elle gagne`() {
-        assertTrue(LevelGenerator.replays(THREE_FREE, listOf(2, 1, 0)))
-        assertFalse(LevelGenerator.replays(THREE_FREE, listOf(0, 1, 2)))
-        assertFalse(LevelGenerator.replays(BLOCKED_PAIR, listOf(0)))
+    fun `la mesure de difficulte va de zero a un`() {
+        val easy = Difficulty.randomWinRate(LOADED, 50, 1)
+        assertTrue(easy in 0.0..1.0)
+        val level = LevelGenerator.generate(params, 3)!!
+        assertTrue(Difficulty.randomWinRate(level, 50, 1) < 1.0)
     }
 
     @Test
-    fun `le taux de reussite au hasard distingue facile et difficile`() {
-        assertEquals(1.0, Difficulty.randomWinRate(BLOCKED_PAIR, 50, 1))
-        val rate = Difficulty.randomWinRate(THREE_FREE, 600, 1)
-        // Quatre des six ordres gagnent ; les deux autres remplissent le quai avant le Marché.
-        assertTrue(rate in 0.58..0.75, "taux $rate")
+    fun `l'ecriture compacte fait l'aller-retour`() {
+        val level = LevelGenerator.generate(params, 9)!!
+        assertEquals(level, LevelCodec.decode(LevelCodec.encode(level)))
+        assertEquals(LOADED.copy(), LevelCodec.decode(LevelCodec.encode(LOADED)))
+        assertFailsWith<IllegalArgumentException> { LevelCodec.decode("CC") }
+        assertFailsWith<IllegalArgumentException> { LevelCodec.decode("CC|V0") }
+        assertFailsWith<IllegalStateException> { LevelCodec.decode("CC|X00010") }
     }
 }

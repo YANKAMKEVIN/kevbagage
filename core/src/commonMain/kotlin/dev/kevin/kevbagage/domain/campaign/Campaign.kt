@@ -1,46 +1,77 @@
 package dev.kevin.kevbagage.domain.campaign
 
+import dev.kevin.kevbagage.domain.generator.Bodies
 import dev.kevin.kevbagage.domain.generator.GenParams
 import dev.kevin.kevbagage.domain.generator.LevelGenerator
-import dev.kevin.kevbagage.domain.model.Bus
-import dev.kevin.kevbagage.domain.model.Dest
-import dev.kevin.kevbagage.domain.model.Dir
 import dev.kevin.kevbagage.domain.model.Level
 
 /** Une nouveauté de la route, annoncée à l'avance puis débloquée à son niveau. */
 enum class Feature(
     val level: Int,
 ) {
-    LONG_BUS(11),
-    STALLS(21),
-    MYSTERY(31),
+    FRAGILE(11),
+    POULET(21),
+    LOURD(31),
+    MALLES(41),
 }
 
 /** Ce que le premier passage d'un niveau apprend au joueur (une règle à la fois, par l'action). */
-enum class Lesson { TAP, BLOCKED, QUEUE, UNDO }
+enum class Lesson(
+    val level: Int,
+) {
+    DRAG(1),
+    ROTATE(2),
+    UNDO(3),
+    GALERIE(4),
+    FRAGILE(Feature.FRAGILE.level),
+    POULET(Feature.POULET.level),
+    LOURD(Feature.LOURD.level),
+    MALLES(Feature.MALLES.level),
+    ;
+
+    /** La leçon se montre en jouant : une main fantôme guide le geste. */
+    val guided: Boolean get() = this == DRAG || this == ROTATE || this == GALERIE
+}
 
 /**
- * La route : 60 niveaux en 6 gares de 10. Les quatre premiers sont faits main (ils apprennent les
- * règles), les autres sortent du générateur avec une graine choisie pour suivre la courbe de difficulté.
- * Après le niveau 60, la route continue sans fin avec des niveaux générés : pas de mur.
+ * La route : 60 niveaux en 6 étapes de 10, générés puis figés dans [CampaignData] (les quatre premiers
+ * sont faits main et apprennent les gestes). Après le niveau 60, la route continue sans fin avec des
+ * niveaux générés à la volée (hors du fil principal, voir le contrôleur de partie) : pas de mur.
  */
 object Campaign {
     const val LEVELS = 60
     const val STAGE = 10
     const val STAGES = LEVELS / STAGE
 
+    private val frozen: List<Level> by lazy { CampaignData.LEVELS.map(LevelCodec::decode) }
+
+    /** Vrai si le niveau est figé (disponible tout de suite) ; sinon il faut le générer. */
+    fun isFrozen(number: Int): Boolean = number in 1..LEVELS
+
+    /** Un niveau figé de la route. */
     fun level(number: Int): Level {
-        require(number >= 1) { "Les niveaux commencent à 1" }
-        HANDMADE.getOrNull(number - 1)?.let { return it }
-        return LevelGenerator.generate(params(number), seed(number))
+        require(isFrozen(number)) { "Le niveau $number n'est pas figé" }
+        return frozen[number - 1]
     }
 
-    fun lesson(number: Int): Lesson? = Lesson.entries.getOrNull(number - 1)
+    /**
+     * Un niveau au-delà de la route, généré (calcul de quelques millisecondes, borné). Si la génération
+     * échoue, on reprend un niveau figé de la dernière étape : il y a toujours un niveau à jouer.
+     */
+    fun endless(number: Int): Level {
+        require(number > LEVELS) { "Le niveau $number est figé" }
+        return LevelGenerator.generate(params(number), seed(number)) ?: level(LEVELS - STAGE + 1 + number % STAGE)
+    }
 
-    /** Gare (0..5) du niveau ; au-delà de la route, la dernière. */
+    /** Le niveau [number], figé ou généré. */
+    fun any(number: Int): Level = if (isFrozen(number)) level(number) else endless(number)
+
+    fun lesson(number: Int): Lesson? = Lesson.entries.firstOrNull { it.level == number }
+
+    /** Étape (0..5) du niveau ; au-delà de la route, la dernière. */
     fun stage(number: Int): Int = ((number - 1) / STAGE).coerceIn(0, STAGES - 1)
 
-    /** Niveaux corsés : le 5e et le 10e de chaque gare. */
+    /** Niveaux corsés : le 5e et le 10e de chaque étape. */
     fun isHard(number: Int): Boolean = number > STAGE / 2 && number % (STAGE / 2) == 0
 
     /** Nouveauté qui apparaît exactement à ce niveau. */
@@ -52,162 +83,22 @@ object Campaign {
     /** Coffres ouverts après [won] niveaux gagnés. */
     fun chests(won: Int): Int = (won / STAGE).coerceAtMost(STAGES)
 
-    fun seed(number: Int): Long = if (number <= LEVELS) SEEDS[number - 1] else ENDLESS_SEED + number
+    fun seed(number: Int): Long = number * SEED_SPAN
 
-    /** Paramètres du générateur : la cour grandit de gare en gare, avec un répit après chaque niveau corsé. */
+    /** Paramètres du générateur : le taxi grandit d'étape en étape, les niveaux corsés ont une contrainte de plus. */
     fun params(number: Int): GenParams {
-        val stage = stage(number)
-        val step = if (number > LEVELS) STAGE - 1 else (number - 1) % STAGE
-        val hard = isHard(number) || number > LEVELS
-        val base = STAGE_PARAMS[stage]
-        val extra = (step / GROWTH) + if (hard) 1 else 0
-        return base.copy(
-            buses = base.buses + extra,
-            window = if (hard) base.slots else base.window,
-            jam = base.jam + if (hard) 2 else 0,
-            minLayers = base.minLayers + if (hard) 1 else 0,
-        )
+        val hard = isHard(number) || number > LEVELS && number % 2 == 0
+        val extra = if (hard) 1 else 0
+        return when (stage(number)) {
+            0 -> GenParams(Bodies.SMALL, 2, 3, turned = number > 5)
+            1 -> GenParams(Bodies.MEDIUM, 2, 4, fragile = 1 + extra)
+            2 -> GenParams(Bodies.TALL, 2, 4, fragile = extra, poulet = 1)
+            3 -> GenParams(Bodies.LONG, 3, 4, fragile = extra, poulet = 1, lourd = 1)
+            4 -> GenParams(Bodies.LARGE, 3, 5, fragile = 1, poulet = extra, lourd = 1)
+            else -> GenParams(Bodies.HUGE, 3, 5, fragile = 1, poulet = 1, lourd = 1 + extra)
+        }
     }
 
-    private const val GROWTH = 4
-    private const val ENDLESS_SEED = 7_000L
-
-    private val STAGE_PARAMS =
-        listOf(
-            GenParams(5, 5, buses = 4, dests = 3, slots = 3, window = 2, jam = 2),
-            GenParams(6, 6, buses = 7, dests = 3, slots = 4, window = 3, longRatio = 0.25, jam = 3, minLayers = 2),
-            GenParams(6, 7, buses = 9, dests = 4, slots = 4, window = 3, longRatio = 0.25, stalls = 2, jam = 3, minLayers = 3),
-            GenParams(7, 7, buses = 11, dests = 5, slots = 5, window = 4, longRatio = 0.25, stalls = 2, mystery = true, minLayers = 3),
-            GenParams(
-                7,
-                7,
-                buses = 13,
-                dests = 5,
-                slots = 5,
-                window = 4,
-                longRatio = 0.3,
-                stalls = 3,
-                mystery = true,
-                jam = 4,
-                minLayers = 4,
-            ),
-            GenParams(
-                7,
-                8,
-                buses = 15,
-                dests = 6,
-                slots = 5,
-                window = 4,
-                longRatio = 0.3,
-                stalls = 3,
-                mystery = true,
-                jam = 4,
-                minLayers = 4,
-            ),
-        )
-
-    private fun bus(
-        id: Int,
-        x: Int,
-        y: Int,
-        dir: Dir,
-        dest: Dest,
-    ) = Bus(id, x, y, 2, dir, dest)
-
-    /** Niveaux faits main : un geste, un blocage, la file, puis le retour en arrière. */
-    private val HANDMADE: List<Level> =
-        listOf(
-            Level(4, 4, listOf(bus(0, 1, 1, Dir.E, Dest.MARCHE)), List(4) { Dest.MARCHE }, slots = 3),
-            Level(
-                4,
-                4,
-                listOf(bus(0, 0, 2, Dir.E, Dest.PLAGE), bus(1, 3, 1, Dir.N, Dest.PLAGE)),
-                List(8) { Dest.PLAGE },
-                slots = 3,
-            ),
-            Level(
-                4,
-                4,
-                listOf(bus(0, 0, 0, Dir.W, Dest.PLAGE), bus(1, 1, 2, Dir.E, Dest.VILLAGE), bus(2, 3, 0, Dir.N, Dest.MARCHE)),
-                List(4) { Dest.MARCHE } + List(4) { Dest.VILLAGE } + List(4) { Dest.PLAGE },
-                slots = 2,
-            ),
-            Level(
-                5,
-                4,
-                listOf(
-                    bus(0, 0, 0, Dir.E, Dest.MARCHE),
-                    bus(1, 3, 0, Dir.S, Dest.PLAGE),
-                    bus(2, 0, 2, Dir.N, Dest.VILLAGE),
-                    bus(3, 1, 3, Dir.E, Dest.PLAGE),
-                ),
-                List(4) { Dest.PLAGE } + List(4) { Dest.MARCHE } + List(4) { Dest.PLAGE } + List(4) { Dest.VILLAGE },
-                slots = 2,
-            ),
-        )
-
-    /** Graines retenues par `outils/ChoisirGraines` (une par niveau, les quatre premières inutilisées). */
-    private val SEEDS: LongArray =
-        longArrayOf(
-            0,
-            0,
-            0,
-            0,
-            5000,
-            6000,
-            7001,
-            8002,
-            9000,
-            10008,
-            11000,
-            12004,
-            13011,
-            14002,
-            15005,
-            16003,
-            17006,
-            18000,
-            19001,
-            20004,
-            21001,
-            22001,
-            23006,
-            24001,
-            25001,
-            26000,
-            27004,
-            28000,
-            29000,
-            30004,
-            31002,
-            32001,
-            33003,
-            34000,
-            35000,
-            36002,
-            37004,
-            38004,
-            39001,
-            40000,
-            41000,
-            42001,
-            43002,
-            44006,
-            45001,
-            46001,
-            47009,
-            48004,
-            49006,
-            50008,
-            51000,
-            52000,
-            53010,
-            54005,
-            55002,
-            56009,
-            57000,
-            58014,
-            59001,
-            60003,
-        )
+    /** Écart entre les graines de deux niveaux : l'outil qui fige la route essaie les graines de cette plage. */
+    const val SEED_SPAN = 1_000L
 }

@@ -1,225 +1,110 @@
 package dev.kevin.kevbagage.domain.generator
 
-import dev.kevin.kevbagage.domain.model.Bus
+import dev.kevin.kevbagage.domain.model.Board
 import dev.kevin.kevbagage.domain.model.Cell
-import dev.kevin.kevbagage.domain.model.Dest
-import dev.kevin.kevbagage.domain.model.Dir
-import dev.kevin.kevbagage.domain.model.Docked
-import dev.kevin.kevbagage.domain.model.GameState
+import dev.kevin.kevbagage.domain.model.Kind
 import dev.kevin.kevbagage.domain.model.Level
-import dev.kevin.kevbagage.domain.model.MoveResult
-import dev.kevin.kevbagage.domain.model.Status
+import dev.kevin.kevbagage.domain.model.Piece
+import dev.kevin.kevbagage.domain.model.Shape
+import dev.kevin.kevbagage.domain.model.Tag
 import dev.kevin.kevbagage.domain.rules.Rules
 import dev.kevin.kit.random.Mulberry32
 
 /**
- * Paramètres d'un niveau généré.
- * [window] est le nombre de minibus que la solution de référence garde à quai en même temps :
- * plus il approche [slots], moins le joueur a de marge.
+ * Paramètres d'un niveau généré : les silhouettes de taxi possibles, la taille des bagages, le nombre
+ * de bagages qui portent chaque contrainte, et s'ils attendent tournés au hasard sur le trottoir.
  */
 data class GenParams(
-    val width: Int,
-    val height: Int,
-    val buses: Int,
-    val dests: Int,
-    val slots: Int,
-    val window: Int,
-    val longRatio: Double = 0.0,
-    val stalls: Int = 0,
-    val mystery: Boolean = false,
-    val minLayers: Int = 1,
-    /** Positions comparées pour chaque minibus : plus il y en a, plus la cour est emmêlée. */
-    val jam: Int = 3,
-)
+    val bodies: List<Board>,
+    val minSize: Int,
+    val maxSize: Int,
+    val fragile: Int = 0,
+    val poulet: Int = 0,
+    val lourd: Int = 0,
+    val turned: Boolean = true,
+) {
+    val tags: Map<Tag, Int> get() = mapOf(Tag.FRAGILE to fragile, Tag.POULET to poulet, Tag.LOURD to lourd)
+}
 
 /**
- * Générateur de niveaux reproductible (même graine, même niveau) et gagnable par construction :
- * la cour est d'abord vidable, puis la file des voyageurs est écrite en jouant une vraie solution.
+ * Générateur reproductible (même graine, même niveau) et gagnable par construction : il découpe le
+ * taxi en bagages (pavage aléatoire), puis donne les contraintes à des bagages qui les respectent déjà
+ * dans ce découpage. La solution existe donc toujours ; le solveur la retrouve dans les tests.
  */
 object LevelGenerator {
-    private const val YARD_TRIES = 120
-    private const val PLACE_TRIES = 60
+    /** Essais de découpage avant d'abandonner (la génération est bornée : jamais de boucle sans fin). */
+    const val ATTEMPTS = 300
 
     fun generate(
         params: GenParams,
         seed: Long,
-    ): Level {
-        require(params.window in 1..params.slots) { "Fenêtre hors du quai" }
-        require(params.dests in 1..Dest.entries.size) { "Nombre de destinations invalide" }
+        attempts: Int = ATTEMPTS,
+    ): Level? {
+        require(params.minSize in 1..params.maxSize) { "Tailles de bagages invalides" }
         val rng = Mulberry32(seed)
-        var best: Level? = null
-        var bestLayers = -1
-        repeat(YARD_TRIES) {
-            val yard = placeYard(params, rng) ?: return@repeat
-            val layers = layers(yard)
-            if (layers == 0) return@repeat
-            if (layers > bestLayers) {
-                val level = writeQueue(yard, params, rng)
-                if (level != null) {
-                    best = level
-                    bestLayers = layers
-                }
-            }
-            if (bestLayers >= params.minLayers) return best ?: error("inatteignable")
+        repeat(attempts) {
+            val board = params.bodies[rng.nextInt(params.bodies.size)]
+            val parts = Partition.cut(board, params.minSize, params.maxSize, rng) ?: return@repeat
+            val level = dress(board, parts, params, rng) ?: return@repeat
+            if (Rules.validate(level) == null) return level
         }
-        return best ?: error("Aucune cour vidable pour $params (graine $seed)")
+        return null
     }
 
-    /** Pose les étals puis les minibus au hasard ; `null` si la cour est trop pleine. */
-    private fun placeYard(
+    /** Habille le découpage : contraintes, allures, ordre sur le trottoir et rotations de départ. */
+    private fun dress(
+        board: Board,
+        parts: List<List<Cell>>,
         params: GenParams,
         rng: Mulberry32,
     ): Level? {
-        val taken = HashSet<Cell>()
-        val stalls = HashSet<Cell>()
-        var guard = 0
-        while (stalls.size < params.stalls && guard++ < PLACE_TRIES) {
-            val c = Cell(rng.nextInt(params.width), rng.nextInt(params.height))
-            if (taken.add(c)) stalls += c
+        val kinds = arrayOfNulls<Kind>(parts.size)
+        for ((tag, count) in params.tags) {
+            val eligible = parts.indices.filter { kinds[it] == null && fits(board, parts[it], tag) }
+            if (eligible.size < count) return null
+            shuffled(eligible, rng).take(count).forEach { kinds[it] = Kind.of(tag) }
         }
-        val buses = ArrayList<Bus>()
-        while (buses.size < params.buses) {
-            val bus = placeBus(buses.size, params, buses, taken, rng) ?: return null
-            buses += bus
-            taken += bus.cells()
-        }
-        return Level(params.width, params.height, buses, emptyList(), params.slots, stalls, params.mystery)
-    }
-
-    /**
-     * Pose un minibus qui a la voie libre à cet instant : il sortira avant tous ceux déjà posés, donc la cour
-     * reste vidable. Parmi [GenParams.jam] positions possibles, on garde celle qui barre le plus de voies.
-     */
-    private fun placeBus(
-        id: Int,
-        params: GenParams,
-        placed: List<Bus>,
-        taken: Set<Cell>,
-        rng: Mulberry32,
-    ): Bus? {
-        var best: Bus? = null
-        var bestScore = -1
-        var found = 0
-        var tries = 0
-        while (found < params.jam && tries++ < PLACE_TRIES) {
-            val len = if (rng.next() < params.longRatio) 3 else 2
-            val dir = Dir.entries[rng.nextInt(Dir.entries.size)]
-            val maxX = params.width - if (dir.horizontal) len else 1
-            val maxY = params.height - if (dir.horizontal) 1 else len
-            if (maxX < 0 || maxY < 0) continue
-            val bus = Bus(id, rng.nextInt(maxX + 1), rng.nextInt(maxY + 1), len, dir, Dest.PLAGE)
-            val cells = bus.cells()
-            if (cells.any { it in taken } || path(bus, params).any { it in taken }) continue
-            found++
-            val score = placed.count { other -> path(other, params).any { it in cells } }
-            if (score > bestScore) {
-                best = bus
-                bestScore = score
+        val order = shuffled(parts.indices.toList(), rng)
+        val pieces =
+            order.mapIndexed { id, i ->
+                val shape = Shape.of(parts[i])
+                val kind = kinds[i] ?: plainKind(shape, rng)
+                val turns = shape.distinctRotations
+                Piece(id, shape, kind, if (params.turned) turns[rng.nextInt(turns.size)] else 0)
             }
+        return Level(board, pieces)
+    }
+
+    /** Le bagage respecte déjà la contrainte à sa place dans le découpage. */
+    private fun fits(
+        board: Board,
+        cells: List<Cell>,
+        tag: Tag,
+    ): Boolean =
+        when (tag) {
+            Tag.NONE -> true
+            Tag.FRAGILE -> cells.all { !board.inside(it.x, it.y - 1) || Cell(it.x, it.y - 1) in cells }
+            Tag.POULET -> cells.any { board.isWindow(it.x, it.y) }
+            Tag.LOURD ->
+                cells.all { board.zone(it.x, it.y) == board.zone(cells[0].x, cells[0].y) } &&
+                    cells.any { board.isFloor(it.x, it.y) }
         }
-        return best
-    }
 
-    /** Cases que le minibus traverse pour sortir de la cour. */
-    private fun path(
-        bus: Bus,
-        params: GenParams,
-    ): List<Cell> {
-        val cells = ArrayList<Cell>()
-        var x = bus.front().x + bus.dir.dx
-        var y = bus.front().y + bus.dir.dy
-        while (x in 0 until params.width && y in 0 until params.height) {
-            cells += Cell(x, y)
-            x += bus.dir.dx
-            y += bus.dir.dy
-        }
-        return cells
-    }
-
-    /** Nombre de vagues de sorties nécessaires pour vider la cour ; 0 si elle ne se vide pas. */
-    fun layers(level: Level): Int {
-        var state = bare(level)
-        var count = 0
-        while (state.yard != 0L) {
-            val free = Rules.exitable(state)
-            if (free.isEmpty()) return 0
-            var yard = state.yard
-            free.forEach { yard = yard and (1L shl it).inv() }
-            state = state.copy(yard = yard)
-            count++
-        }
-        return count
-    }
-
-    private fun bare(level: Level): GameState {
-        val yard = if (level.buses.isEmpty()) 0L else (1L shl level.buses.size) - 1
-        return GameState(level, yard, List(level.slots) { null }, 0, Status.PLAYING)
-    }
-
-    /**
-     * Attribue les destinations puis écrit la file en jouant : on sort les minibus dans un ordre valide,
-     * jamais plus de [GenParams.window] à quai, et chaque voyageur ajouté monte aussitôt.
-     */
-    private fun writeQueue(
-        yardLevel: Level,
-        params: GenParams,
+    /** L'allure suit la forme : une natte roulée est longue, un carton ou une valise sont pleins. */
+    private fun plainKind(
+        shape: Shape,
         rng: Mulberry32,
-    ): Level? {
-        val dests = shuffled(Dest.entries, rng).take(params.dests)
-        val buses = yardLevel.buses.map { it.copy(dest = dests[if (it.id < dests.size) it.id else rng.nextInt(dests.size)]) }
-        val level = yardLevel.copy(buses = buses)
-        val order = exitOrder(level, rng)
-        val queue = ArrayList<Dest>()
-        val quay = MutableList<Docked?>(params.slots) { null }
-        var next = 0
-        while (next < order.size || quay.any { it != null }) {
-            val docked = quay.count { it != null }
-            val mayDock = next < order.size && docked < params.window
-            if (mayDock && (docked == 0 || rng.next() < DOCK_CHANCE)) {
-                quay[quay.indexOfFirst { it == null }] = Docked(order[next++], 0)
-            } else {
-                val present = quay.filterNotNull()
-                val pick = present[rng.nextInt(present.size)]
-                val dest = buses[pick.busId].dest
-                queue += dest
-                val slot = Rules.boardingSlot(level, quay, dest)
-                val d = quay[slot] ?: return null
-                quay[slot] = if (d.boarded + 1 == buses[d.busId].seats) null else d.copy(boarded = d.boarded + 1)
-            }
+    ): Kind {
+        val straight = shape.width == 1 || shape.height == 1
+        val full = shape.width * shape.height == shape.size
+        return when {
+            straight && shape.size >= LONG -> Kind.NATTE
+            full -> if (rng.nextInt(2) == 0) Kind.VALISE else Kind.CARTON
+            else -> if (rng.nextInt(2) == 0) Kind.SAC else Kind.BANANES
         }
-        val done = level.copy(queue = queue)
-        return done.takeIf { Rules.validate(it) == null && replays(it, order) }
     }
 
-    /** Ordre de sortie valide, tiré au hasard parmi les minibus libres à chaque pas. */
-    private fun exitOrder(
-        level: Level,
-        rng: Mulberry32,
-    ): List<Int> {
-        var state = bare(level)
-        val order = ArrayList<Int>()
-        while (state.yard != 0L) {
-            val free = Rules.exitable(state)
-            val id = free[rng.nextInt(free.size)]
-            order += id
-            state = state.copy(yard = state.yard and (1L shl id).inv())
-        }
-        return order
-    }
-
-    /** Vrai si la suite [order] gagne le niveau avec les vraies règles. */
-    fun replays(
-        level: Level,
-        order: List<Int>,
-    ): Boolean {
-        var state = Rules.initial(level)
-        for (id in order) {
-            state = (Rules.tap(state, id) as? MoveResult.Moved)?.state ?: return false
-        }
-        return state.status == Status.WON
-    }
-
-    private fun <T> shuffled(
+    internal fun <T> shuffled(
         items: List<T>,
         rng: Mulberry32,
     ): List<T> {
@@ -233,5 +118,5 @@ object LevelGenerator {
         return list
     }
 
-    private const val DOCK_CHANCE = 0.45
+    private const val LONG = 3
 }

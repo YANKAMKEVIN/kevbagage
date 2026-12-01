@@ -1,12 +1,15 @@
 package dev.kevin.kevbagage
 
-import dev.kevin.kevbagage.domain.model.Bus
-import dev.kevin.kevbagage.domain.model.Dest
-import dev.kevin.kevbagage.domain.model.Dir
+import dev.kevin.kevbagage.domain.model.Board
 import dev.kevin.kevbagage.domain.model.GameState
+import dev.kevin.kevbagage.domain.model.Kind
 import dev.kevin.kevbagage.domain.model.Level
+import dev.kevin.kevbagage.domain.model.Move
 import dev.kevin.kevbagage.domain.model.MoveResult
+import dev.kevin.kevbagage.domain.model.Piece
+import dev.kevin.kevbagage.domain.model.Placement
 import dev.kevin.kevbagage.domain.model.Progress
+import dev.kevin.kevbagage.domain.model.Shape
 import dev.kevin.kevbagage.domain.repository.ProgressRepository
 import dev.kevin.kevbagage.domain.rules.Rules
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -30,35 +33,46 @@ class FakeProgressRepository(
     }
 }
 
-fun bus(
+fun piece(
     id: Int,
+    kind: Kind,
+    vararg rows: String,
+    startRot: Int = 0,
+) = Piece(id, Shape.parse(*rows), kind, startRot)
+
+/** Coffre de 3 x 2 sous le toit : une natte et une valise en long, ou deux sacs en L. */
+val SMALL_TRUNK = Board.of(".....", "..WWW", "..CCC")
+
+/** Deux sacs en L qui remplissent le coffre ; le second doit faire un demi-tour. */
+val TWO_ELLS =
+    Level(SMALL_TRUNK, listOf(piece(0, Kind.SAC, "##", "#."), piece(1, Kind.BANANES, "##", "#.")))
+
+/**
+ * Taxi complet : galerie de 4, coffre de 3 x 2 (fenêtre en haut). Une natte de 4 (seule la galerie la
+ * prend), un fragile en long (sous le toit du coffre), un bidon en long (sur le plancher).
+ */
+val LOADED =
+    Level(
+        Board.of("GGGG.", ".....", "..WWW", "..CCC"),
+        listOf(
+            piece(0, Kind.NATTE, "####"),
+            piece(1, Kind.FRAGILE, "###"),
+            piece(2, Kind.BIDON, "###", startRot = 1),
+        ),
+    )
+
+/** Un poulet (domino) et deux valises dans un coffre de 2 x 3 à fenêtre en haut. */
+val COOP =
+    Level(
+        Board.of("....", "..WW", "..CC", "..CC"),
+        listOf(piece(0, Kind.POULET, "##"), piece(1, Kind.VALISE, "##"), piece(2, Kind.VALISE, "##")),
+    )
+
+fun place(
+    id: Int,
+    rot: Int,
     x: Int,
     y: Int,
-    dir: Dir,
-    dest: Dest,
-    len: Int = 2,
-) = Bus(id, x, y, len, dir, dest)
+) = Move.Place(id, Placement(rot, x, y))
 
-fun travelers(vararg groups: Pair<Dest, Int>): List<Dest> = groups.flatMap { (d, n) -> List(n) { d } }
-
-/** Deux minibus : le 0 (Plage) est barré par le 1 (Marché). */
-val BLOCKED_PAIR =
-    Level(
-        4,
-        4,
-        listOf(bus(0, 0, 2, Dir.E, Dest.PLAGE), bus(1, 3, 1, Dir.N, Dest.MARCHE)),
-        travelers(Dest.MARCHE to 4, Dest.PLAGE to 4),
-        slots = 2,
-    )
-
-/** Trois minibus libres, deux places à quai : il faut suivre la file. */
-val THREE_FREE =
-    Level(
-        4,
-        4,
-        listOf(bus(0, 0, 0, Dir.W, Dest.PLAGE), bus(1, 1, 2, Dir.E, Dest.VILLAGE), bus(2, 3, 0, Dir.N, Dest.MARCHE)),
-        travelers(Dest.MARCHE to 4, Dest.VILLAGE to 4, Dest.PLAGE to 4),
-        slots = 2,
-    )
-
-fun GameState.play(vararg ids: Int): GameState = ids.fold(this) { s, id -> (Rules.tap(s, id) as MoveResult.Moved).state }
+fun GameState.play(vararg moves: Move): GameState = moves.fold(this) { s, m -> (Rules.play(s, m) as MoveResult.Moved).state }
