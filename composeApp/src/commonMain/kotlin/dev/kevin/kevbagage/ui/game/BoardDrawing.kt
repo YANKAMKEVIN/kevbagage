@@ -159,12 +159,15 @@ private fun DrawScope.drawAdvice(
     if (marks.spotlight && target != null) {
         // Tutoriel : tout s'assombrit, sauf la place à remplir et le bagage à prendre.
         drawRect(BagColors.Scrim.copy(alpha = SPOT_DIM), Offset.Zero, size)
-        val slot = g.slotBox(target.first)
-        drawRoundRect(BagColors.Paper, Offset(slot.left, slot.top), Size(slot.width, slot.height), CornerRadius(slot.width * 0.16f))
-        val piece = game.level.pieces[target.first]
-        val rot = state.rotations.getOrElse(target.first) { piece.startRot }
-        val tl = g.trayTopLeft(target.first, rot)
-        drawPiece(piece.shape.rotated(rot), piece.kind, Offset(tl.x, tl.y), g.trayCell(target.first, rot))
+        val waiting = !game.isPlaced(target.first) && marks.drag?.pieceId != target.first
+        if (waiting) {
+            val slot = g.slotBox(target.first)
+            drawRoundRect(BagColors.Paper, Offset(slot.left, slot.top), Size(slot.width, slot.height), CornerRadius(slot.width * 0.16f))
+            val piece = game.level.pieces[target.first]
+            val rot = state.rotations.getOrElse(target.first) { piece.startRot }
+            val tl = g.trayTopLeft(target.first, rot)
+            drawPiece(piece.shape.rotated(rot), piece.kind, Offset(tl.x, tl.y), g.trayCell(target.first, rot))
+        }
     }
     val glow = BagColors.Sun.copy(alpha = GLOW_MIN + (1f - GLOW_MIN) * marks.beat)
     if (target != null) {
@@ -173,6 +176,16 @@ private fun DrawScope.drawAdvice(
                 .shape
                 .rotated(target.second.rot)
         val box = g.cellBox(target.second.x, target.second.y)
+        if (marks.spotlight) {
+            // La place à remplir s'éclaire au milieu du voile.
+            shape.cells.forEach { c ->
+                drawRect(
+                    BagColors.Sun.copy(alpha = TARGET_LIGHT),
+                    Offset(box.left + c.x * g.cell, box.top + c.y * g.cell),
+                    Size(g.cell, g.cell),
+                )
+            }
+        }
         drawEdges(shape, Offset(box.left, box.top), g.cell, glow, dashed = false, width = g.cell * 0.1f)
         if (!game.isPlaced(target.first)) {
             val slot = g.slotBox(target.first)
@@ -203,3 +216,4 @@ private const val LIFT = 0.06f
 private const val DRAG_ALPHA = 0.94f
 private const val SPOT_DIM = 0.42f
 private const val GLOW_MIN = 0.4f
+private const val TARGET_LIGHT = 0.35f
