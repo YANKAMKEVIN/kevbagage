@@ -20,15 +20,16 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
-import dev.kevin.kevbagage.domain.model.LossReason
+import dev.kevin.kevbagage.domain.model.GameState
+import dev.kevin.kevbagage.domain.model.Loss
 import dev.kevin.kevbagage.game.GameEvent
 import dev.kevin.kevbagage.game.Overlay
 import dev.kevin.kevbagage.resources.Res
-import dev.kevin.kevbagage.resources.lost_quay_text
-import dev.kevin.kevbagage.resources.lost_quay_title
+import dev.kevin.kevbagage.resources.lost_hole_text
+import dev.kevin.kevbagage.resources.lost_hole_title
 import dev.kevin.kevbagage.resources.lost_restart
-import dev.kevin.kevbagage.resources.lost_stuck_text
-import dev.kevin.kevbagage.resources.lost_stuck_title
+import dev.kevin.kevbagage.resources.lost_room_text
+import dev.kevin.kevbagage.resources.lost_room_title
 import dev.kevin.kevbagage.resources.lost_undo
 import dev.kevin.kevbagage.resources.pause_home
 import dev.kevin.kevbagage.resources.pause_restart
@@ -40,9 +41,10 @@ import dev.kevin.kevbagage.ui.components.ButtonStyle
 import dev.kevin.kevbagage.ui.components.Mascot
 import dev.kevin.kevbagage.ui.components.Mood
 import dev.kevin.kevbagage.ui.components.Panel
+import dev.kevin.kevbagage.ui.text.label
+import dev.kevin.kevbagage.ui.theme.BagColors
+import dev.kevin.kevbagage.ui.theme.BagTheme
 import dev.kevin.kevbagage.ui.theme.Dimens
-import dev.kevin.kevbagage.ui.theme.GareColors
-import dev.kevin.kevbagage.ui.theme.GareTheme
 import dev.kevin.kevbagage.ui.theme.Spacing
 import org.jetbrains.compose.resources.stringResource
 
@@ -56,7 +58,7 @@ fun Scrim(
     Box(
         modifier
             .fillMaxSize()
-            .background(GareColors.Scrim)
+            .background(BagColors.Scrim)
             .pointerInput(onDismiss) { detectTapGestures { onDismiss?.invoke() } },
         content = content,
     )
@@ -75,13 +77,13 @@ fun PauseSheet(onEvent: (GameEvent) -> Unit) {
         ) {
             Text(
                 stringResource(Res.string.pause_title),
-                style = GareTheme.type.title,
+                style = BagTheme.type.title,
                 textAlign = TextAlign.Center,
                 modifier = Modifier.fillMaxWidth().semantics { heading() },
             )
             Text(
                 stringResource(Res.string.pause_saved),
-                style = GareTheme.type.body,
+                style = BagTheme.type.body,
                 textAlign = TextAlign.Center,
                 modifier = Modifier.fillMaxWidth().padding(bottom = Spacing.s),
             )
@@ -114,10 +116,24 @@ fun PauseSheet(onEvent: (GameEvent) -> Unit) {
 @Composable
 fun LostOverlay(
     overlay: Overlay.Lost,
+    game: GameState?,
     canUndo: Boolean,
     onEvent: (GameEvent) -> Unit,
 ) {
-    val stuck = overlay.reason == LossReason.STUCK
+    val loss = overlay.loss
+    val title = if (loss is Loss.NoRoom) Res.string.lost_room_title else Res.string.lost_hole_title
+    val text =
+        if (loss is Loss.NoRoom && game != null) {
+            stringResource(
+                Res.string.lost_room_text,
+                stringResource(
+                    game.level.pieces[loss.pieceId]
+                        .kind.label,
+                ),
+            )
+        } else {
+            stringResource(Res.string.lost_hole_text)
+        }
     Scrim(Modifier.testTag("echec")) {
         Column(
             Modifier
@@ -130,14 +146,14 @@ fun LostOverlay(
             Mascot(Mood.SAD, Modifier.size(Dimens.mascotSmall))
             Panel(Modifier.fillMaxWidth()) {
                 Text(
-                    stringResource(if (stuck) Res.string.lost_stuck_title else Res.string.lost_quay_title),
-                    style = GareTheme.type.title,
+                    stringResource(title),
+                    style = BagTheme.type.title,
                     textAlign = TextAlign.Center,
                     modifier = Modifier.fillMaxWidth().semantics { heading() },
                 )
                 Text(
-                    stringResource(if (stuck) Res.string.lost_stuck_text else Res.string.lost_quay_text),
-                    style = GareTheme.type.body,
+                    text,
+                    style = BagTheme.type.body,
                     textAlign = TextAlign.Center,
                     modifier = Modifier.fillMaxWidth().padding(bottom = Spacing.s),
                 )

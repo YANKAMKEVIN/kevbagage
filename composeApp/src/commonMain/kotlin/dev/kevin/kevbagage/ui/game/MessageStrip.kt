@@ -24,29 +24,34 @@ import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import dev.kevin.kevbagage.domain.campaign.Lesson
-import dev.kevin.kevbagage.domain.model.Blocker
 import dev.kevin.kevbagage.domain.session.Hint
 import dev.kevin.kevbagage.domain.session.HintReason
 import dev.kevin.kevbagage.game.GameUiState
 import dev.kevin.kevbagage.resources.Res
-import dev.kevin.kevbagage.resources.blocked_bus
-import dev.kevin.kevbagage.resources.blocked_stall
 import dev.kevin.kevbagage.resources.dead_end
-import dev.kevin.kevbagage.resources.hint_board
-import dev.kevin.kevbagage.resources.hint_frees
+import dev.kevin.kevbagage.resources.hint_biggest
 import dev.kevin.kevbagage.resources.hint_none
-import dev.kevin.kevbagage.resources.hint_prepare
-import dev.kevin.kevbagage.resources.lesson_blocked
-import dev.kevin.kevbagage.resources.lesson_queue
-import dev.kevin.kevbagage.resources.lesson_tap
+import dev.kevin.kevbagage.resources.hint_only_fit
+import dev.kevin.kevbagage.resources.hint_remove
+import dev.kevin.kevbagage.resources.hint_restart
+import dev.kevin.kevbagage.resources.hint_rule
+import dev.kevin.kevbagage.resources.hint_tight
+import dev.kevin.kevbagage.resources.lesson_drag
+import dev.kevin.kevbagage.resources.lesson_fragile
+import dev.kevin.kevbagage.resources.lesson_galerie
+import dev.kevin.kevbagage.resources.lesson_lourd
+import dev.kevin.kevbagage.resources.lesson_malles
+import dev.kevin.kevbagage.resources.lesson_poulet
+import dev.kevin.kevbagage.resources.lesson_rotate
 import dev.kevin.kevbagage.resources.lesson_undo
-import dev.kevin.kevbagage.resources.quay_last
+import dev.kevin.kevbagage.resources.refused_choose
 import dev.kevin.kevbagage.resources.upcoming
-import dev.kevin.kevbagage.ui.components.GareIcons
+import dev.kevin.kevbagage.ui.components.BagIcons
 import dev.kevin.kevbagage.ui.text.label
+import dev.kevin.kevbagage.ui.text.rule
+import dev.kevin.kevbagage.ui.theme.BagColors
+import dev.kevin.kevbagage.ui.theme.BagTheme
 import dev.kevin.kevbagage.ui.theme.Dimens
-import dev.kevin.kevbagage.ui.theme.GareColors
-import dev.kevin.kevbagage.ui.theme.GareTheme
 import dev.kevin.kevbagage.ui.theme.Spacing
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
@@ -55,9 +60,9 @@ private enum class Tone(
     val background: Color,
     val border: Color,
 ) {
-    INFO(GareColors.Paper, GareColors.SandLine),
-    ADVICE(GareColors.Paper, GareColors.Sun),
-    WARNING(GareColors.Paper, GareColors.Danger),
+    INFO(BagColors.Paper, BagColors.Line),
+    ADVICE(BagColors.Paper, BagColors.Sun),
+    WARNING(BagColors.Paper, BagColors.Danger),
 }
 
 private class Message(
@@ -68,7 +73,8 @@ private class Message(
 
 /**
  * Bandeau de conseil, de hauteur fixe : une seule phrase à la fois, la plus utile sur le moment
- * (pourquoi c'est bloqué, l'indice demandé, l'impasse, la leçon du niveau, la nouveauté qui approche).
+ * (pourquoi la pose est refusée, l'indice demandé, l'impasse, la leçon du niveau, la règle du bagage
+ * choisi, la nouveauté qui approche).
  */
 @Composable
 fun MessageStrip(
@@ -93,9 +99,9 @@ fun MessageStrip(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 if (message.icon != null) {
-                    Icon(message.icon, contentDescription = null, tint = GareColors.Ink, modifier = Modifier.size(Dimens.star))
+                    Icon(message.icon, contentDescription = null, tint = BagColors.Ink, modifier = Modifier.size(Dimens.star))
                 }
-                Text(message.text, style = GareTheme.type.bodyStrong, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                Text(message.text, style = BagTheme.type.bodyStrong, maxLines = 2, overflow = TextOverflow.Ellipsis)
             }
         }
     }
@@ -103,42 +109,73 @@ fun MessageStrip(
 
 @Composable
 private fun messageFor(state: GameUiState): Message? {
-    val blocked = state.blocked
+    val game = state.game ?: return null
+    val refusal = state.refusal
     val hint = state.hint
     val lesson = state.lesson
     val upcoming = state.upcoming
+    val rule =
+        state.selected?.let {
+            game.level.pieces[it]
+                .tag.rule
+        }
     return when {
-        blocked != null ->
+        refusal != null ->
+            Message(stringResource(refusal.reason?.label ?: Res.string.refused_choose), Tone.WARNING, BagIcons.Lock)
+        hint is Hint.Place ->
             Message(
-                stringResource(if (blocked.by is Blocker.ByBus) Res.string.blocked_bus else Res.string.blocked_stall),
-                Tone.WARNING,
-                GareIcons.Lock,
+                stringResource(
+                    hint.reason.text,
+                    stringResource(
+                        game.level.pieces[hint.pieceId]
+                            .kind.label,
+                    ),
+                ),
+                Tone.ADVICE,
+                BagIcons.Hint,
             )
-        hint is Hint.Play -> Message(hintText(hint), Tone.ADVICE, GareIcons.Hint)
-        hint == Hint.Undo || state.deadEnd -> Message(stringResource(Res.string.dead_end), Tone.WARNING, GareIcons.Undo)
-        hint == Hint.None -> Message(stringResource(Res.string.hint_none), Tone.ADVICE, GareIcons.Hint)
+        hint is Hint.Remove ->
+            Message(
+                stringResource(
+                    Res.string.hint_remove,
+                    stringResource(
+                        game.level.pieces[hint.pieceId]
+                            .kind.label,
+                    ),
+                ),
+                Tone.WARNING,
+                BagIcons.Undo,
+            )
+        hint == Hint.Restart -> Message(stringResource(Res.string.hint_restart), Tone.WARNING, BagIcons.Restart)
+        state.deadEnd -> Message(stringResource(Res.string.dead_end), Tone.WARNING, BagIcons.Undo)
+        hint == Hint.None -> Message(stringResource(Res.string.hint_none), Tone.ADVICE, BagIcons.Hint)
         lesson != null -> Message(stringResource(lesson.text), Tone.ADVICE, null)
-        state.game.freeSlots == 1 -> Message(stringResource(Res.string.quay_last), Tone.WARNING, null)
+        rule != null -> Message(stringResource(rule), Tone.INFO, null)
         upcoming != null ->
-            Message(stringResource(Res.string.upcoming, upcoming.level, stringResource(upcoming.label)), Tone.INFO, GareIcons.Lock)
+            Message(stringResource(Res.string.upcoming, upcoming.level, stringResource(upcoming.label)), Tone.INFO, BagIcons.Lock)
         else -> null
     }
 }
 
-/** L'indice dit pourquoi ce minibus : c'est ce qui apprend à jouer. */
-@Composable
-private fun hintText(hint: Hint.Play): String =
-    when (hint.reason) {
-        HintReason.BOARD_NOW -> stringResource(Res.string.hint_board, stringResource(hint.wanted.label))
-        HintReason.FREES -> stringResource(Res.string.hint_frees, stringResource(hint.wanted.label))
-        HintReason.PREPARE -> stringResource(Res.string.hint_prepare)
-    }
+/** L'indice dit pourquoi ce bagage, à cette place : c'est ce qui apprend à jouer. */
+private val HintReason.text: StringResource
+    get() =
+        when (this) {
+            HintReason.ONLY_FIT -> Res.string.hint_only_fit
+            HintReason.RULE -> Res.string.hint_rule
+            HintReason.BIGGEST -> Res.string.hint_biggest
+            HintReason.TIGHT -> Res.string.hint_tight
+        }
 
 private val Lesson.text: StringResource
     get() =
         when (this) {
-            Lesson.TAP -> Res.string.lesson_tap
-            Lesson.BLOCKED -> Res.string.lesson_blocked
-            Lesson.QUEUE -> Res.string.lesson_queue
+            Lesson.DRAG -> Res.string.lesson_drag
+            Lesson.ROTATE -> Res.string.lesson_rotate
             Lesson.UNDO -> Res.string.lesson_undo
+            Lesson.GALERIE -> Res.string.lesson_galerie
+            Lesson.FRAGILE -> Res.string.lesson_fragile
+            Lesson.POULET -> Res.string.lesson_poulet
+            Lesson.LOURD -> Res.string.lesson_lourd
+            Lesson.MALLES -> Res.string.lesson_malles
         }
