@@ -1,8 +1,13 @@
 # Coffre du taxi-brousse (kevbagage)
 
-Casse-tête de tri par couleurs dans une gare routière à désengorger. Des minibus encombrent la cour ;
-on touche celui qui a la voie libre, il file au quai, les voyageurs de sa destination montent dans
-l'ordre de la file, et il part une fois plein. La gare est dégagée quand toute la file est partie.
+Casse-tête de rangement au départ du taxi-brousse. Tonton Bouc, le chauffeur, doit partir avec tout
+le monde : valises, sacs, régimes de bananes, nattes roulées, cartons, colis fragiles, poulets et bidons.
+Chaque bagage est un polyomino qu'on fait glisser du trottoir dans le coffre (vu en coupe) ou sur la
+galerie du toit, et qu'on tourne d'un toucher. Il faut tout caser, sans laisser un trou.
+
+Trois règles de placement entrent l'une après l'autre : le **colis fragile** voyage tout en haut (rien
+au-dessus de lui), le **poulet** contre une fenêtre du coffre, le **bidon lourd** posé sur le plancher
+du coffre (jamais sur le toit).
 
 « Coffre du taxi-brousse » est un nom de travail : le nom public et l'icône restent à choisir.
 
@@ -10,19 +15,32 @@ l'ordre de la file, et il part une fois plein. La gare est dégagée quand toute
 
 ## Le parti pris
 
-Le genre est dominé par des jeux bien faits mais plombés par la publicité. Celui-ci est aussi soigné
-et plus juste :
+- aucune publicité, aucun achat, pas de vies, pas d'attente, pas de compte, pas de connexion ;
+- un fantôme montre la pose avant de lâcher : coche et contour plein si elle tient, hachures rouges,
+  tirets et croix sinon, et le bandeau dit quelle règle bloque ;
+- annuler, l'indice et recommencer sont gratuits et sans limite ; l'indice explique son raisonnement
+  (« ce recoin n'accepte que lui », « les gros d'abord », « le coin le plus serré ») sans jouer à ta place ;
+- une impasse est signalée dès qu'elle se crée (solveur en tâche de fond), un échec s'annule d'un toucher ;
+- la couleur n'est jamais seule : chaque allure de bagage porte son symbole (verre à pied, tête de poulet,
+  poids), les fenêtres ont leurs reflets, et la palette est testée pour les trois daltonismes.
 
-- aucune publicité imposée, pas de vies, pas d'attente, pas de compte, pas de connexion ;
-- annuler, l'indice et recommencer sont gratuits et sans limite ;
-- une impasse est signalée dès qu'elle se crée, et l'indice explique pourquoi il conseille ce minibus ;
-- un échec s'annule d'un toucher ;
-- la couleur n'est jamais seule : chaque destination a son pictogramme, et la palette est vérifiée pour
-  les trois daltonismes.
+Contenu : 60 niveaux en 6 étapes, générés puis figés et tous vérifiés par le solveur (les quatre premiers,
+faits main, apprennent les gestes un par un : glisser, tourner, annuler, la galerie), puis une route sans
+fin générée hors du fil principal ; un tampon au carnet toutes les 10 victoires, des nouveautés annoncées
+à l'avance (fragiles, poulets, bidons, grosses malles), et un chargement du jour qui fait grandir une série.
 
-Contenu : 60 niveaux en 6 gares (les 4 premiers apprennent les règles par l'action, une à la fois),
-des niveaux sans fin ensuite, un coffre et un tampon toutes les 10 victoires, des nouveautés annoncées
-à l'avance (minibus longs, étals, voyageurs mystère), et un départ du jour qui fait grandir une série.
+## Le moteur
+
+- **Plateau** : le taxi vu de côté, en lignes de caractères (`G` galerie, `C` coffre, `W` coffre contre
+  la fenêtre, `.` hors chargement), au plus 64 cases (un `Long` par grille).
+- **Solveur** : couverture exacte, case la plus contrainte d'abord, bagages identiques comptés une
+  fois, mémoire des positions perdantes, budget de nœuds. Il compte aussi les solutions.
+- **Générateur** : découpe aléatoire du taxi en morceaux (en partant du recoin le plus enfermé), puis
+  règles distribuées aux morceaux qui peuvent les porter, rotation de départ et ordre mélangés.
+  Hasard reproductible (`Mulberry32`), 300 essais au plus.
+- **Difficulté** : taux de victoire d'un « joueur pressé » (il remplit toujours la case la plus serrée
+  au hasard) ; l'outil `FigerNiveaux` choisit les niveaux de la route sur une courbe cible et les fige
+  dans `CampaignData.kt` (`KEV_FIGER=1 ./gradlew :core:jvmTest --tests '*FigerNiveaux*'`).
 
 ## Architecture
 
@@ -45,7 +63,7 @@ Tous les niveaux sont vérifiés gagnables par le solveur dans les tests.
 
 ```bash
 ./gradlew ktlintCheck detekt                       # style et analyse
-./gradlew :kit:core:jvmTest :core:jvmTest          # moteur (règles, solveur, campagne, sauvegarde, scène)
+./gradlew :kit:core:jvmTest :core:jvmTest          # moteur (règles, solveur, générateur, campagne, sauvegarde, scène, palette)
 ./gradlew :core:koverVerify                        # couverture du moteur (90 % au moins)
 ./gradlew :composeApp:desktopTest                  # présentation, palette, parcours d'interface complet
 ./gradlew :composeApp:run                          # le jeu dans une fenêtre de bureau

@@ -169,7 +169,7 @@ class GameJourneyTest {
                 .fetchSemanticsNode()
                 .boundsInRoot.center
         val cell = rule.onNodeWithTag("case-3-2").fetchSemanticsNode().boundsInRoot
-        val to = Offset(cell.left, cell.center.y + cell.height / 2)
+        val to = Offset(cell.left, cell.center.y)
         rule.onNodeWithTag("plateau").performTouchInput {
             down(from - board.topLeft)
             moveTo(Offset((from.x + to.x) / 2, (from.y + to.y) / 2) - board.topLeft)

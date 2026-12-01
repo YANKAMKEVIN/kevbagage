@@ -192,9 +192,9 @@ class AppJourneyTest {
         val board = onNodeWithTag("plateau").fetchSemanticsNode().boundsInRoot
         val from = onNodeWithTag("piece-0").fetchSemanticsNode().boundsInRoot.center
         // La valise (2 x 2) tenue par son milieu flotte une demi-case au-dessus du doigt : pour qu'elle
-        // tombe en (2, 1), le doigt vise le bord gauche de la case (3, 2), une demi-case plus bas.
+        // tombe en (2, 1), le doigt vise le bord gauche de la case (3, 2), à mi-hauteur.
         val cell = onNodeWithTag("case-3-2").fetchSemanticsNode().boundsInRoot
-        val to = Offset(cell.left, cell.center.y + cell.height / 2)
+        val to = Offset(cell.left, cell.center.y)
         onNodeWithTag("plateau").performTouchInput {
             down(from - board.topLeft)
             moveTo(Offset((from.x + to.x) / 2, (from.y + to.y) / 2) - board.topLeft)
@@ -289,7 +289,7 @@ class AppJourneyTest {
     }
 
     @Test
-    fun `ergonomie - un seul ecran avant de jouer, bouton principal sous le pouce, cibles d'au moins 44 dp`() =
+    fun `ergonomie - un seul ecran avant de jouer - bouton principal sous le pouce - cibles d'au moins 44 dp`() =
         runComposeUiTest(testTimeout = TEST_TIMEOUT) {
             setContent { Phone { App() } }
             waitTag("ecran-accueil")
