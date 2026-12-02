@@ -1,0 +1,214 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">رجوع</string>
+
+    <!-- Accueil -->
+    <string name="home_resume">تابع المستوى %1$d</string>
+    <string name="home_daily_locked">حمولة اليوم من المستوى %1$d</string>
+    <string name="home_daily_done">أكملت حمولة اليوم</string>
+    <string name="home_daily_pitch">صندوق سيارة كل يوم، هو نفسه للجميع</string>
+    <plurals name="stars">
+        <item quantity="zero">%1$d نجمة</item>
+        <item quantity="one">نجمة واحدة</item>
+        <item quantity="two">نجمتان</item>
+        <item quantity="few">%1$d نجوم</item>
+        <item quantity="many">%1$d نجمة</item>
+        <item quantity="other">%1$d نجمة</item>
+    </plurals>
+    <plurals name="chest_in">
+        <item quantity="zero">ختم بعد %1$d مستوى</item>
+        <item quantity="one">ختم بعد مستوى واحد</item>
+        <item quantity="two">ختم بعد مستويين</item>
+        <item quantity="few">ختم بعد %1$d مستويات</item>
+        <item quantity="many">ختم بعد %1$d مستوى</item>
+        <item quantity="other">ختم بعد %1$d مستوى</item>
+    </plurals>
+    <plurals name="streak">
+        <item quantity="zero">%1$d يوم متتالٍ</item>
+        <item quantity="one">يوم واحد متتالٍ</item>
+        <item quantity="two">يومان متتاليان</item>
+        <item quantity="few">%1$d أيام متتالية</item>
+        <item quantity="many">%1$d يومًا متتاليًا</item>
+        <item quantity="other">%1$d يوم متتالٍ</item>
+    </plurals>
+
+    <!-- Étapes de la route -->
+    <string name="stage_0">سوق الصباح</string>
+    <string name="stage_1">ضفة النهر</string>
+    <string name="stage_2">طريق التلال</string>
+    <string name="stage_3">الدرب الأحمر</string>
+    <string name="stage_4">المفترق الكبير</string>
+    <string name="stage_5">القرية الأم</string>
+
+    <!-- Bagages -->
+    <string name="kind_valise">حقيبة سفر</string>
+    <string name="kind_sac">كيس</string>
+    <string name="kind_bananes">عنقود موز</string>
+    <string name="kind_natte">حصيرة ملفوفة</string>
+    <string name="kind_carton">كرتونة</string>
+    <string name="kind_fragile">طرد قابل للكسر</string>
+    <string name="kind_poulet">دجاجة</string>
+    <string name="kind_bidon">جالون ثقيل</string>
+    <plurals name="piece_label">
+        <item quantity="zero">%1$s، %2$d خانة</item>
+        <item quantity="one">%1$s، خانة واحدة</item>
+        <item quantity="two">%1$s، خانتان</item>
+        <item quantity="few">%1$s، %2$d خانات</item>
+        <item quantity="many">%1$s، %2$d خانة</item>
+        <item quantity="other">%1$s، %2$d خانة</item>
+    </plurals>
+    <string name="piece_waiting">على الرصيف</string>
+    <string name="piece_selected">مختار، المس مجددًا لتدويره</string>
+    <string name="piece_placed">في سيارة الأجرة</string>
+    <string name="piece_advised">مقترح</string>
+    <string name="cell_label">الخانة %1$d، %2$d</string>
+    <string name="cell_galerie">حامل السقف</string>
+    <string name="cell_coffre">صندوق السيارة</string>
+    <string name="cell_window">صندوق السيارة، بجانب النافذة</string>
+    <string name="cell_free">فارغة</string>
+    <string name="cell_taken">مشغولة: %1$s</string>
+    <string name="loading">العم بوك يجهّز الأمتعة…</string>
+
+    <!-- Partie -->
+    <string name="game_level">المستوى %1$d</string>
+    <string name="game_daily">حمولة اليوم</string>
+    <string name="game_hard">مستوى صعب</string>
+    <string name="game_beyond">ما وراء الطريق</string>
+    <string name="game_pause">إيقاف مؤقت</string>
+    <string name="game_remaining_short">متبقٍّ</string>
+    <plurals name="game_remaining">
+        <item quantity="zero">%1$d قطعة للترتيب</item>
+        <item quantity="one">بقيت قطعة واحدة للترتيب</item>
+        <item quantity="two">بقيت قطعتان للترتيب</item>
+        <item quantity="few">بقيت %1$d قطع للترتيب</item>
+        <item quantity="many">بقيت %1$d قطعة للترتيب</item>
+        <item quantity="other">بقيت %1$d قطعة للترتيب</item>
+    </plurals>
+    <string name="tool_undo">تراجع</string>
+    <string name="tool_hint">تلميح</string>
+    <string name="tool_restart">إفراغ</string>
+
+    <!-- Bandeau de conseil -->
+    <string name="lesson_drag">اسحب الحقيبة إلى صندوق السيارة.</string>
+    <string name="lesson_rotate">المس القطعة مرتين لتدويرها، ثم ضعها.</string>
+    <string name="lesson_undo">مترددًا؟ التراجع مجاني وبلا حدود.</string>
+    <string name="lesson_galerie">حامل السقف يُحسب أيضًا: الحصيرة تتسع هناك.</string>
+    <string name="lesson_fragile">الطرد القابل للكسر يسافر في الأعلى تمامًا: لا شيء يسحقه.</string>
+    <string name="lesson_poulet">الدجاجة تسافر بجانب نافذة، لتتنفس.</string>
+    <string name="lesson_lourd">الجالون ثقيل: على أرضية الصندوق، لا على السقف أبدًا.</string>
+    <string name="lesson_malles">وصلت الصناديق الكبيرة: رتّبها أولًا.</string>
+    <string name="refused_choose">اختر أولًا قطعة من الرصيف.</string>
+    <string name="refused_out">إنها تبرز للخارج: يجب أن يتسع كل شيء في الصندوق أو على حامل السقف.</string>
+    <string name="refused_overlap">هذا المكان مشغول.</string>
+    <string name="refused_fragile">قابل للكسر: يوضع في الأعلى تمامًا، ولا شيء فوقه.</string>
+    <string name="refused_poulet">الدجاجة تحتاج إلى الهواء: بجانب نافذة الصندوق.</string>
+    <string name="refused_lourd">ثقيل جدًا على السقف: على أرضية الصندوق.</string>
+    <string name="rule_fragile">طرد قابل للكسر: في الأعلى تمامًا، لا شيء فوقه.</string>
+    <string name="rule_poulet">دجاجة: بجانب نافذة الصندوق.</string>
+    <string name="rule_lourd">جالون ثقيل: على أرضية الصندوق.</string>
+    <string name="hint_only_fit">هذه الزاوية لا تتسع إلا لـ: %1$s.</string>
+    <string name="hint_rule">لهذه القطعة قاعدتها وأماكنها قليلة: «%1$s» أولًا.</string>
+    <string name="hint_biggest">الكبار أولًا: وضعُ «%1$s» هنا يترك مكانًا للصغار.</string>
+    <string name="hint_tight">املأ أضيق زاوية: مقاسها مناسب تمامًا لـ«%1$s».</string>
+    <string name="hint_remove">هذه الحركة تقود إلى طريق مسدود: استرجع «%1$s».</string>
+    <string name="hint_restart">هذه الحمولة لا تؤدي إلى شيء: أفرغ السيارة وابدأ من جديد.</string>
+    <string name="hint_none">لا شيء أنصح به هنا: دورك.</string>
+    <string name="dead_end">لم يعد ممكنًا ترتيب كل شيء من هنا. تراجع أو استرجع قطعة!</string>
+    <string name="upcoming">المستوى %1$d: %2$s</string>
+    <string name="feature_fragile">الطرود القابلة للكسر</string>
+    <string name="feature_poulet">الدجاج</string>
+    <string name="feature_lourd">الجالونات الثقيلة</string>
+    <string name="feature_malles">الصناديق الكبيرة</string>
+
+    <!-- Pause -->
+    <string name="pause_title">إيقاف مؤقت</string>
+    <string name="pause_saved">لعبتك محفوظة، حركة بحركة.</string>
+    <string name="pause_resume">متابعة</string>
+    <string name="pause_restart">ابدأ من جديد</string>
+    <string name="pause_home">الرئيسية</string>
+
+    <!-- Victoire -->
+    <string name="win_title_0">أُغلق الصندوق!</string>
+    <string name="win_title_1">كل شيء في مكانه!</string>
+    <string name="win_title_2">هيا بنا!</string>
+    <string name="win_title_3">حمولة مثالية!</string>
+    <string name="win_title_4">متماسكة!</string>
+    <string name="win_title_5">رحلة سعيدة!</string>
+    <string name="win_title_6">بطل الصندوق!</string>
+    <string name="win_title_7">ولا خانة ضائعة!</string>
+    <plurals name="win_praise_3">
+        <item quantity="zero">رُتّبت %1$d قطعة في %2$d حركة، دون أي مساعدة.</item>
+        <item quantity="one">رُتّبت قطعة واحدة في %2$d حركة، دون أي مساعدة.</item>
+        <item quantity="two">رُتّبت قطعتان في %2$d حركة، دون أي مساعدة.</item>
+        <item quantity="few">رُتّبت %1$d قطع في %2$d حركة، دون أي مساعدة.</item>
+        <item quantity="many">رُتّبت %1$d قطعة في %2$d حركة، دون أي مساعدة.</item>
+        <item quantity="other">رُتّبت %1$d قطعة في %2$d حركة، دون أي مساعدة.</item>
+    </plurals>
+    <plurals name="win_praise_2">
+        <item quantity="zero">رُتّبت %1$d قطعة دون أي تلميح.</item>
+        <item quantity="one">رُتّبت قطعة واحدة دون أي تلميح.</item>
+        <item quantity="two">رُتّبت قطعتان دون أي تلميح.</item>
+        <item quantity="few">رُتّبت %1$d قطع دون أي تلميح.</item>
+        <item quantity="many">رُتّبت %1$d قطعة دون أي تلميح.</item>
+        <item quantity="other">رُتّبت %1$d قطعة دون أي تلميح.</item>
+    </plurals>
+    <plurals name="win_praise_1">
+        <item quantity="zero">رُتّبت %1$d قطعة، مع قليل من المساعدة.</item>
+        <item quantity="one">رُتّبت قطعة واحدة، مع قليل من المساعدة.</item>
+        <item quantity="two">رُتّبت قطعتان، مع قليل من المساعدة.</item>
+        <item quantity="few">رُتّبت %1$d قطع، مع قليل من المساعدة.</item>
+        <item quantity="many">رُتّبت %1$d قطعة، مع قليل من المساعدة.</item>
+        <item quantity="other">رُتّبت %1$d قطعة، مع قليل من المساعدة.</item>
+    </plurals>
+    <string name="win_chest_open">انتهت المرحلة! انضم ختم «%1$s» إلى دفترك.</string>
+    <string name="win_unlock">في المستوى التالي: %1$s.</string>
+    <string name="win_continue">متابعة</string>
+
+    <!-- Échec -->
+    <string name="lost_room_title">لا مكان!</string>
+    <string name="lost_room_text">لم يبقَ أي مكان ممكن لـ: %1$s.</string>
+    <string name="lost_hole_title">فراغ ضائع!</string>
+    <string name="lost_hole_text">هذا الفراغ أصغر من أصغر قطعة متبقية.</string>
+    <string name="lost_undo">تراجع عن آخر حركة</string>
+    <string name="lost_restart">ابدأ من جديد</string>
+
+    <!-- Réglages -->
+    <string name="settings_title">الإعدادات</string>
+    <string name="settings_music">الموسيقى</string>
+    <string name="settings_sfx">المؤثرات الصوتية</string>
+    <string name="settings_haptics">الاهتزاز</string>
+    <string name="how_title">طريقة اللعب</string>
+    <string name="how_1">اسحب كل قطعة من الرصيف إلى صندوق السيارة أو حامل السقف. يُريك الظل أين ستستقر قبل أن تُفلتها.</string>
+    <string name="how_2">المس القطعة مرتين لتدويرها. المس قطعة موضوعة لاسترجاعها.</string>
+    <string name="how_3">القابل للكسر في الأعلى، والدجاجة بجانب نافذة، والجالون على أرضية الصندوق. يجب ترتيب كل شيء، دون فراغات.</string>
+    <string name="how_4">التراجع والتلميح والبدء من جديد مجانية وبلا حدود.</string>
+    <string name="settings_fair">هنا لا إعلانات مفروضة ولا أرواح ولا انتظار ولا حساب. كل شيء يعمل دون اتصال.</string>
+    <string name="settings_reset">امسح تقدّمي</string>
+    <string name="settings_reset_confirm">المس مرة أخرى لمسح كل شيء</string>
+    <string name="settings_version">الإصدار %1$s</string>
+
+    <!-- Carnet de route -->
+    <string name="album_title">دفتر الطريق</string>
+    <string name="album_progress">%1$d / %2$d مستوى</string>
+    <string name="album_locked">يُفتح في المستوى %1$d</string>
+    <string name="album_stamp_done">ختم مكتسب</string>
+    <string name="album_stamp_todo">ختم لم يُكسب بعد</string>
+    <plurals name="album_best_streak">
+        <item quantity="zero">أفضل سلسلة: %1$d يوم</item>
+        <item quantity="one">أفضل سلسلة: يوم واحد</item>
+        <item quantity="two">أفضل سلسلة: يومان</item>
+        <item quantity="few">أفضل سلسلة: %1$d أيام</item>
+        <item quantity="many">أفضل سلسلة: %1$d يومًا</item>
+        <item quantity="other">أفضل سلسلة: %1$d يوم</item>
+    </plurals>
+    <plurals name="album_beyond">
+        <item quantity="zero">و%1$d مستوى رُبح ما وراء الطريق.</item>
+        <item quantity="one">ومستوى واحد رُبح ما وراء الطريق.</item>
+        <item quantity="two">ومستويان رُبحا ما وراء الطريق.</item>
+        <item quantity="few">و%1$d مستويات رُبحت ما وراء الطريق.</item>
+        <item quantity="many">و%1$d مستوى رُبح ما وراء الطريق.</item>
+        <item quantity="other">و%1$d مستوى رُبح ما وراء الطريق.</item>
+    </plurals>
+    <string name="settings_language">اللغة</string>
+    <string name="language_device">لغة الهاتف</string>
+</resources>

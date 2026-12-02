@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">वापस</string>
+
+    <!-- Accueil -->
+    <string name="home_resume">लेवल %1$d फिर से शुरू करें</string>
+    <string name="home_daily_locked">आज का सामान लेवल %1$d से</string>
+    <string name="home_daily_done">आज का सामान लद गया</string>
+    <string name="home_daily_pitch">हर दिन एक डिक्की, सबके लिए एक जैसी</string>
+    <plurals name="stars">
+        <item quantity="one">%1$d सितारा</item>
+        <item quantity="other">%1$d सितारे</item>
+    </plurals>
+    <plurals name="chest_in">
+        <item quantity="one">%1$d लेवल बाद मुहर</item>
+        <item quantity="other">%1$d लेवल बाद मुहर</item>
+    </plurals>
+    <plurals name="streak">
+        <item quantity="one">लगातार %1$d दिन</item>
+        <item quantity="other">लगातार %1$d दिन</item>
+    </plurals>
+
+    <!-- Étapes de la route -->
+    <string name="stage_0">सुबह का बाज़ार</string>
+    <string name="stage_1">नदी का किनारा</string>
+    <string name="stage_2">पहाड़ियों वाली सड़क</string>
+    <string name="stage_3">लाल मिट्टी की पगडंडी</string>
+    <string name="stage_4">बड़ा चौराहा</string>
+    <string name="stage_5">अपना गाँव</string>
+
+    <!-- Bagages -->
+    <string name="kind_valise">सूटकेस</string>
+    <string name="kind_sac">थैला</string>
+    <string name="kind_bananes">केले का गुच्छा</string>
+    <string name="kind_natte">लिपटी चटाई</string>
+    <string name="kind_carton">गत्ते का डिब्बा</string>
+    <string name="kind_fragile">नाज़ुक पार्सल</string>
+    <string name="kind_poulet">मुर्गी</string>
+    <string name="kind_bidon">भारी कनस्तर</string>
+    <plurals name="piece_label">
+        <item quantity="one">%1$s, %2$d खाना</item>
+        <item quantity="other">%1$s, %2$d खाने</item>
+    </plurals>
+    <string name="piece_waiting">फ़ुटपाथ पर</string>
+    <string name="piece_selected">चुना गया, घुमाने के लिए फिर छुएँ</string>
+    <string name="piece_placed">टैक्सी में</string>
+    <string name="piece_advised">सुझाया गया</string>
+    <string name="cell_label">खाना %1$d, %2$d</string>
+    <string name="cell_galerie">छत का कैरियर</string>
+    <string name="cell_coffre">डिक्की</string>
+    <string name="cell_window">डिक्की, खिड़की के पास</string>
+    <string name="cell_free">खाली</string>
+    <string name="cell_taken">भरा हुआ: %1$s</string>
+    <string name="loading">बूक चाचा सामान तैयार कर रहे हैं…</string>
+
+    <!-- Partie -->
+    <string name="game_level">लेवल %1$d</string>
+    <string name="game_daily">आज का सामान</string>
+    <string name="game_hard">कठिन लेवल</string>
+    <string name="game_beyond">रास्ते के पार</string>
+    <string name="game_pause">रोकें</string>
+    <string name="game_remaining_short">बाकी</string>
+    <plurals name="game_remaining">
+        <item quantity="one">%1$d सामान रखना बाकी</item>
+        <item quantity="other">%1$d सामान रखने बाकी</item>
+    </plurals>
+    <string name="tool_undo">वापस लें</string>
+    <string name="tool_hint">संकेत</string>
+    <string name="tool_restart">खाली करें</string>
+
+    <!-- Bandeau de conseil -->
+    <string name="lesson_drag">सूटकेस को डिक्की में खींचें।</string>
+    <string name="lesson_rotate">सामान को घुमाने के लिए दो बार छुएँ, फिर रख दें।</string>
+    <string name="lesson_undo">शक है? वापस लेना मुफ़्त है और बेहिसाब।</string>
+    <string name="lesson_galerie">छत का कैरियर भी गिना जाता है: चटाई वहाँ आ जाती है।</string>
+    <string name="lesson_fragile">नाज़ुक पार्सल सबसे ऊपर जाता है: उसे कुछ भी दबाना नहीं चाहिए।</string>
+    <string name="lesson_poulet">मुर्गी खिड़की के पास बैठती है, ताकि साँस ले सके।</string>
+    <string name="lesson_lourd">कनस्तर भारी है: डिक्की के फ़र्श पर, छत पर कभी नहीं।</string>
+    <string name="lesson_malles">बड़े संदूक आ गए: पहले उन्हें रखें।</string>
+    <string name="refused_choose">पहले फ़ुटपाथ से कोई सामान चुनें।</string>
+    <string name="refused_out">बाहर निकल रहा है: सब कुछ डिक्की या छत के कैरियर में आना चाहिए।</string>
+    <string name="refused_overlap">यह जगह पहले से भरी है।</string>
+    <string name="refused_fragile">नाज़ुक: सबसे ऊपर, उसके ऊपर कुछ नहीं।</string>
+    <string name="refused_poulet">मुर्गी को हवा चाहिए: डिक्की की खिड़की के पास।</string>
+    <string name="refused_lourd">छत के लिए बहुत भारी: डिक्की के फ़र्श पर।</string>
+    <string name="rule_fragile">नाज़ुक पार्सल: सबसे ऊपर, ऊपर कुछ नहीं।</string>
+    <string name="rule_poulet">मुर्गी: डिक्की की खिड़की के पास।</string>
+    <string name="rule_lourd">भारी कनस्तर: डिक्की के फ़र्श पर।</string>
+    <string name="hint_only_fit">इस कोने में बस यही आता है: %1$s।</string>
+    <string name="hint_rule">“%1$s” का अपना नियम है और जगहें कम: इसे पहले रखें।</string>
+    <string name="hint_biggest">पहले बड़े: “%1$s” यहाँ रखने से छोटों के लिए जगह बचती है।</string>
+    <string name="hint_tight">सबसे तंग कोना भरें: “%1$s” उसमें ठीक बैठता है।</string>
+    <string name="hint_remove">यह चाल बंद गली में ले जाती है: “%1$s” वापस उठाएँ।</string>
+    <string name="hint_restart">यह लदान कहीं नहीं पहुँचेगा: टैक्सी खाली करें और फिर शुरू करें।</string>
+    <string name="hint_none">यहाँ कोई सुझाव नहीं: आपकी बारी।</string>
+    <string name="dead_end">यहाँ से सब कुछ नहीं समा सकता। एक चाल वापस लें या कोई सामान उठाएँ!</string>
+    <string name="upcoming">लेवल %1$d: %2$s</string>
+    <string name="feature_fragile">नाज़ुक पार्सल</string>
+    <string name="feature_poulet">मुर्गियाँ</string>
+    <string name="feature_lourd">भारी कनस्तर</string>
+    <string name="feature_malles">बड़े संदूक</string>
+
+    <!-- Pause -->
+    <string name="pause_title">रुका हुआ</string>
+    <string name="pause_saved">आपका खेल हर चाल के साथ सहेजा गया है।</string>
+    <string name="pause_resume">जारी रखें</string>
+    <string name="pause_restart">फिर से शुरू करें</string>
+    <string name="pause_home">होम</string>
+
+    <!-- Victoire -->
+    <string name="win_title_0">डिक्की बंद!</string>
+    <string name="win_title_1">सब समा गया!</string>
+    <string name="win_title_2">चलो चलें!</string>
+    <string name="win_title_3">एकदम सही लदान!</string>
+    <string name="win_title_4">सब टिका है!</string>
+    <string name="win_title_5">शुभ यात्रा!</string>
+    <string name="win_title_6">डिक्की के उस्ताद!</string>
+    <string name="win_title_7">एक भी खाना बेकार नहीं!</string>
+    <plurals name="win_praise_3">
+        <item quantity="one">%1$d सामान %2$d चालों में रखा, बिना किसी मदद के।</item>
+        <item quantity="other">%1$d सामान %2$d चालों में रखे, बिना किसी मदद के।</item>
+    </plurals>
+    <plurals name="win_praise_2">
+        <item quantity="one">%1$d सामान बिना एक भी संकेत के रखा।</item>
+        <item quantity="other">%1$d सामान बिना एक भी संकेत के रखे।</item>
+    </plurals>
+    <plurals name="win_praise_1">
+        <item quantity="one">%1$d सामान रखा, थोड़ी मदद के साथ।</item>
+        <item quantity="other">%1$d सामान रखे, थोड़ी मदद के साथ।</item>
+    </plurals>
+    <string name="win_chest_open">पड़ाव पूरा! “%1$s” की मुहर आपकी डायरी में जुड़ गई।</string>
+    <string name="win_unlock">अगले लेवल में: %1$s।</string>
+    <string name="win_continue">आगे बढ़ें</string>
+
+    <!-- Échec -->
+    <string name="lost_room_title">जगह नहीं बची!</string>
+    <string name="lost_room_text">इसके लिए कोई जगह नहीं बची: %1$s।</string>
+    <string name="lost_hole_title">बेकार खाली जगह!</string>
+    <string name="lost_hole_text">यह खाली जगह बचे हुए सबसे छोटे सामान के लिए भी बहुत छोटी है।</string>
+    <string name="lost_undo">आखिरी चाल वापस लें</string>
+    <string name="lost_restart">फिर से शुरू करें</string>
+
+    <!-- Réglages -->
+    <string name="settings_title">सेटिंग्स</string>
+    <string name="settings_music">संगीत</string>
+    <string name="settings_sfx">ध्वनि प्रभाव</string>
+    <string name="settings_haptics">कंपन</string>
+    <string name="how_title">कैसे खेलें</string>
+    <string name="how_1">हर सामान को फ़ुटपाथ से डिक्की या छत के कैरियर में खींचें। छोड़ने से पहले परछाईं दिखाती है कि वह कहाँ गिरेगा।</string>
+    <string name="how_2">सामान घुमाने के लिए दो बार छुएँ। रखा हुआ सामान वापस उठाने के लिए उसे छुएँ।</string>
+    <string name="how_3">नाज़ुक सबसे ऊपर, मुर्गी खिड़की के पास, कनस्तर डिक्की के फ़र्श पर। सब कुछ रखना है, बिना खाली जगह छोड़े।</string>
+    <string name="how_4">वापस लेना, संकेत और फिर से शुरू करना मुफ़्त और बेहिसाब हैं।</string>
+    <string name="settings_fair">यहाँ न ज़बरदस्ती के विज्ञापन, न जानें, न इंतज़ार, न खाता। सब कुछ ऑफ़लाइन चलता है।</string>
+    <string name="settings_reset">मेरी प्रगति मिटाएँ</string>
+    <string name="settings_reset_confirm">सब मिटाने के लिए फिर से छुएँ</string>
+    <string name="settings_version">संस्करण %1$s</string>
+
+    <!-- Carnet de route -->
+    <string name="album_title">सफ़र की डायरी</string>
+    <string name="album_progress">%1$d / %2$d लेवल</string>
+    <string name="album_locked">लेवल %1$d पर खुलेगा</string>
+    <string name="album_stamp_done">मुहर मिल गई</string>
+    <string name="album_stamp_todo">मुहर पानी है</string>
+    <plurals name="album_best_streak">
+        <item quantity="one">सबसे लंबी लड़ी: %1$d दिन</item>
+        <item quantity="other">सबसे लंबी लड़ी: %1$d दिन</item>
+    </plurals>
+    <plurals name="album_beyond">
+        <item quantity="one">और रास्ते के पार %1$d लेवल जीता।</item>
+        <item quantity="other">और रास्ते के पार %1$d लेवल जीते।</item>
+    </plurals>
+    <string name="settings_language">भाषा</string>
+    <string name="language_device">फ़ोन की भाषा</string>
+</resources>

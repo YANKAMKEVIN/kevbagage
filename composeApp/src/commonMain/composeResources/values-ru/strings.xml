@@ -1,0 +1,194 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">Назад</string>
+
+    <!-- Accueil -->
+    <string name="home_resume">Продолжить уровень %1$d</string>
+    <string name="home_daily_locked">Погрузка дня — с уровня %1$d</string>
+    <string name="home_daily_done">Погрузка дня пройдена</string>
+    <string name="home_daily_pitch">Один багажник в день, для всех одинаковый</string>
+    <plurals name="stars">
+        <item quantity="one">%1$d звезда</item>
+        <item quantity="few">%1$d звезды</item>
+        <item quantity="many">%1$d звёзд</item>
+        <item quantity="other">%1$d звезды</item>
+    </plurals>
+    <plurals name="chest_in">
+        <item quantity="one">Печать через %1$d уровень</item>
+        <item quantity="few">Печать через %1$d уровня</item>
+        <item quantity="many">Печать через %1$d уровней</item>
+        <item quantity="other">Печать через %1$d уровня</item>
+    </plurals>
+    <plurals name="streak">
+        <item quantity="one">%1$d день подряд</item>
+        <item quantity="few">%1$d дня подряд</item>
+        <item quantity="many">%1$d дней подряд</item>
+        <item quantity="other">%1$d дня подряд</item>
+    </plurals>
+
+    <!-- Étapes de la route -->
+    <string name="stage_0">Утренний рынок</string>
+    <string name="stage_1">Берег реки</string>
+    <string name="stage_2">Дорога через холмы</string>
+    <string name="stage_3">Красная грунтовка</string>
+    <string name="stage_4">Большой перекрёсток</string>
+    <string name="stage_5">Родная деревня</string>
+
+    <!-- Bagages -->
+    <string name="kind_valise">Чемодан</string>
+    <string name="kind_sac">Сумка</string>
+    <string name="kind_bananes">Гроздь бананов</string>
+    <string name="kind_natte">Свёрнутая циновка</string>
+    <string name="kind_carton">Коробка</string>
+    <string name="kind_fragile">Хрупкая посылка</string>
+    <string name="kind_poulet">Курица</string>
+    <string name="kind_bidon">Тяжёлая канистра</string>
+    <plurals name="piece_label">
+        <item quantity="one">%1$s, %2$d клетка</item>
+        <item quantity="few">%1$s, %2$d клетки</item>
+        <item quantity="many">%1$s, %2$d клеток</item>
+        <item quantity="other">%1$s, %2$d клетки</item>
+    </plurals>
+    <string name="piece_waiting">на тротуаре</string>
+    <string name="piece_selected">выбрано, коснись ещё раз, чтобы повернуть</string>
+    <string name="piece_placed">в такси</string>
+    <string name="piece_advised">совет</string>
+    <string name="cell_label">Клетка %1$d, %2$d</string>
+    <string name="cell_galerie">багажник на крыше</string>
+    <string name="cell_coffre">багажник</string>
+    <string name="cell_window">багажник, у окна</string>
+    <string name="cell_free">свободна</string>
+    <string name="cell_taken">занята: %1$s</string>
+    <string name="loading">Дядюшка Бук собирает багаж…</string>
+
+    <!-- Partie -->
+    <string name="game_level">Уровень %1$d</string>
+    <string name="game_daily">Погрузка дня</string>
+    <string name="game_hard">Трудный уровень</string>
+    <string name="game_beyond">За дорогой</string>
+    <string name="game_pause">Пауза</string>
+    <string name="game_remaining_short">осталось</string>
+    <plurals name="game_remaining">
+        <item quantity="one">Осталось уложить %1$d вещь</item>
+        <item quantity="few">Осталось уложить %1$d вещи</item>
+        <item quantity="many">Осталось уложить %1$d вещей</item>
+        <item quantity="other">Осталось уложить %1$d вещи</item>
+    </plurals>
+    <string name="tool_undo">Отменить</string>
+    <string name="tool_hint">Подсказка</string>
+    <string name="tool_restart">Выгрузить</string>
+
+    <!-- Bandeau de conseil -->
+    <string name="lesson_drag">Перетащи чемодан в багажник.</string>
+    <string name="lesson_rotate">Коснись вещи дважды, чтобы повернуть, а потом поставь её.</string>
+    <string name="lesson_undo">Сомневаешься? Отмена бесплатна и без ограничений.</string>
+    <string name="lesson_galerie">Багажник на крыше тоже в деле: циновка поместится там.</string>
+    <string name="lesson_fragile">Хрупкая посылка едет на самом верху: её ничто не должно придавить.</string>
+    <string name="lesson_poulet">Курица едет у окна, чтобы дышать.</string>
+    <string name="lesson_lourd">Канистра тяжёлая: на дно багажника, никогда на крышу.</string>
+    <string name="lesson_malles">Едут большие сундуки: укладывай их первыми.</string>
+    <string name="refused_choose">Сначала выбери вещь на тротуаре.</string>
+    <string name="refused_out">Торчит: всё должно поместиться в багажнике или на крыше.</string>
+    <string name="refused_overlap">Это место уже занято.</string>
+    <string name="refused_fragile">Хрупкое: только на самый верх, и ничего сверху.</string>
+    <string name="refused_poulet">Курице нужен воздух: к окну багажника.</string>
+    <string name="refused_lourd">Слишком тяжело для крыши: на дно багажника.</string>
+    <string name="rule_fragile">Хрупкая посылка: на самом верху, ничего сверху.</string>
+    <string name="rule_poulet">Курица: у окна багажника.</string>
+    <string name="rule_lourd">Тяжёлая канистра: на дне багажника.</string>
+    <string name="hint_only_fit">В этот уголок влезает только одно: %1$s.</string>
+    <string name="hint_rule">У «%1$s» своё правило и мало мест: уложи в первую очередь.</string>
+    <string name="hint_biggest">Сначала крупное: «%1$s» здесь оставит место мелочи.</string>
+    <string name="hint_tight">Заполни самый тесный угол: «%1$s» влезает в самый раз.</string>
+    <string name="hint_remove">Так ты зайдёшь в тупик: убери «%1$s».</string>
+    <string name="hint_restart">Эта погрузка ни к чему не ведёт: выгрузи такси и начни заново.</string>
+    <string name="hint_none">Тут подсказать нечего: твой ход.</string>
+    <string name="dead_end">Отсюда всё уже не уложить. Отмени ход или убери вещь!</string>
+    <string name="upcoming">Уровень %1$d: %2$s</string>
+    <string name="feature_fragile">хрупкие посылки</string>
+    <string name="feature_poulet">куры</string>
+    <string name="feature_lourd">тяжёлые канистры</string>
+    <string name="feature_malles">большие сундуки</string>
+
+    <!-- Pause -->
+    <string name="pause_title">Пауза</string>
+    <string name="pause_saved">Игра сохранена, ход за ходом.</string>
+    <string name="pause_resume">Продолжить</string>
+    <string name="pause_restart">Начать заново</string>
+    <string name="pause_home">Главная</string>
+
+    <!-- Victoire -->
+    <string name="win_title_0">Багажник закрыт!</string>
+    <string name="win_title_1">Всё уложено!</string>
+    <string name="win_title_2">Поехали!</string>
+    <string name="win_title_3">Идеальная погрузка!</string>
+    <string name="win_title_4">Держится!</string>
+    <string name="win_title_5">Счастливого пути!</string>
+    <string name="win_title_6">Ас погрузки!</string>
+    <string name="win_title_7">Ни одной пустой клетки!</string>
+    <plurals name="win_praise_3">
+        <item quantity="one">%1$d вещь уложена за %2$d ходов, совсем без помощи.</item>
+        <item quantity="few">%1$d вещи уложены за %2$d ходов, совсем без помощи.</item>
+        <item quantity="many">%1$d вещей уложено за %2$d ходов, совсем без помощи.</item>
+        <item quantity="other">%1$d вещи уложено за %2$d ходов, совсем без помощи.</item>
+    </plurals>
+    <plurals name="win_praise_2">
+        <item quantity="one">%1$d вещь уложена без единой подсказки.</item>
+        <item quantity="few">%1$d вещи уложены без единой подсказки.</item>
+        <item quantity="many">%1$d вещей уложено без единой подсказки.</item>
+        <item quantity="other">%1$d вещи уложено без единой подсказки.</item>
+    </plurals>
+    <plurals name="win_praise_1">
+        <item quantity="one">%1$d вещь уложена, с небольшой помощью.</item>
+        <item quantity="few">%1$d вещи уложены, с небольшой помощью.</item>
+        <item quantity="many">%1$d вещей уложено, с небольшой помощью.</item>
+        <item quantity="other">%1$d вещи уложено, с небольшой помощью.</item>
+    </plurals>
+    <string name="win_chest_open">Этап пройден! Печать «%1$s» попадает в твой блокнот.</string>
+    <string name="win_unlock">На следующем уровне: %1$s.</string>
+    <string name="win_continue">Дальше</string>
+
+    <!-- Échec -->
+    <string name="lost_room_title">Нет места!</string>
+    <string name="lost_room_text">Не осталось ни одного места для: %1$s.</string>
+    <string name="lost_hole_title">Пустая дырка!</string>
+    <string name="lost_hole_text">Эта дырка слишком мала даже для самой маленькой оставшейся вещи.</string>
+    <string name="lost_undo">Отменить последний ход</string>
+    <string name="lost_restart">Начать заново</string>
+
+    <!-- Réglages -->
+    <string name="settings_title">Настройки</string>
+    <string name="settings_music">Музыка</string>
+    <string name="settings_sfx">Звуки</string>
+    <string name="settings_haptics">Вибрация</string>
+    <string name="how_title">Как играть</string>
+    <string name="how_1">Перетаскивай каждую вещь с тротуара в багажник или на крышу. Тень покажет, куда она встанет, ещё до того, как ты отпустишь.</string>
+    <string name="how_2">Коснись вещи дважды, чтобы повернуть. Коснись уложенной вещи, чтобы забрать её.</string>
+    <string name="how_3">Хрупкое наверх, курицу к окну, канистру на дно багажника. Уложить нужно всё, без дырок.</string>
+    <string name="how_4">Отмена, подсказки и новый старт бесплатны и без ограничений.</string>
+    <string name="settings_fair">Здесь нет навязанной рекламы, жизней, ожидания и аккаунта. Всё работает без интернета.</string>
+    <string name="settings_reset">Стереть мой прогресс</string>
+    <string name="settings_reset_confirm">Коснись ещё раз, чтобы всё стереть</string>
+    <string name="settings_version">Версия %1$s</string>
+
+    <!-- Carnet de route -->
+    <string name="album_title">Дорожный блокнот</string>
+    <string name="album_progress">%1$d / %2$d уровней</string>
+    <string name="album_locked">Откроется на уровне %1$d</string>
+    <string name="album_stamp_done">Печать получена</string>
+    <string name="album_stamp_todo">Печать ещё впереди</string>
+    <plurals name="album_best_streak">
+        <item quantity="one">лучшая серия: %1$d день</item>
+        <item quantity="few">лучшая серия: %1$d дня</item>
+        <item quantity="many">лучшая серия: %1$d дней</item>
+        <item quantity="other">лучшая серия: %1$d дня</item>
+    </plurals>
+    <plurals name="album_beyond">
+        <item quantity="one">И ещё %1$d уровень пройден за дорогой.</item>
+        <item quantity="few">И ещё %1$d уровня пройдено за дорогой.</item>
+        <item quantity="many">И ещё %1$d уровней пройдено за дорогой.</item>
+        <item quantity="other">И ещё %1$d уровня пройдено за дорогой.</item>
+    </plurals>
+    <string name="settings_language">Язык</string>
+    <string name="language_device">Язык телефона</string>
+</resources>

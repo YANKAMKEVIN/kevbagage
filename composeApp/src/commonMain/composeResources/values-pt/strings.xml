@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">Voltar</string>
+
+    <!-- Accueil -->
+    <string name="home_resume">Retomar o nível %1$d</string>
+    <string name="home_daily_locked">Carga do dia a partir do nível %1$d</string>
+    <string name="home_daily_done">Carga do dia concluída</string>
+    <string name="home_daily_pitch">Um porta-malas por dia, o mesmo para todos</string>
+    <plurals name="stars">
+        <item quantity="one">%1$d estrela</item>
+        <item quantity="other">%1$d estrelas</item>
+    </plurals>
+    <plurals name="chest_in">
+        <item quantity="one">Carimbo em %1$d nível</item>
+        <item quantity="other">Carimbo em %1$d níveis</item>
+    </plurals>
+    <plurals name="streak">
+        <item quantity="one">%1$d dia seguido</item>
+        <item quantity="other">%1$d dias seguidos</item>
+    </plurals>
+
+    <!-- Étapes de la route -->
+    <string name="stage_0">A feira da manhã</string>
+    <string name="stage_1">A beira do rio</string>
+    <string name="stage_2">A estrada das colinas</string>
+    <string name="stage_3">A estrada de terra vermelha</string>
+    <string name="stage_4">O grande cruzamento</string>
+    <string name="stage_5">A aldeia natal</string>
+
+    <!-- Bagages -->
+    <string name="kind_valise">Mala</string>
+    <string name="kind_sac">Sacola</string>
+    <string name="kind_bananes">Cacho de bananas</string>
+    <string name="kind_natte">Esteira enrolada</string>
+    <string name="kind_carton">Caixa</string>
+    <string name="kind_fragile">Pacote frágil</string>
+    <string name="kind_poulet">Galinha</string>
+    <string name="kind_bidon">Galão pesado</string>
+    <plurals name="piece_label">
+        <item quantity="one">%1$s, %2$d casa</item>
+        <item quantity="other">%1$s, %2$d casas</item>
+    </plurals>
+    <string name="piece_waiting">na calçada</string>
+    <string name="piece_selected">escolhido, toque de novo para girar</string>
+    <string name="piece_placed">no táxi</string>
+    <string name="piece_advised">sugerido</string>
+    <string name="cell_label">Casa %1$d, %2$d</string>
+    <string name="cell_galerie">bagageiro do teto</string>
+    <string name="cell_coffre">porta-malas</string>
+    <string name="cell_window">porta-malas, junto à janela</string>
+    <string name="cell_free">livre</string>
+    <string name="cell_taken">ocupada: %1$s</string>
+    <string name="loading">Tio Bouc está preparando a bagagem…</string>
+
+    <!-- Partie -->
+    <string name="game_level">Nível %1$d</string>
+    <string name="game_daily">Carga do dia</string>
+    <string name="game_hard">Nível difícil</string>
+    <string name="game_beyond">Além da estrada</string>
+    <string name="game_pause">Pausa</string>
+    <string name="game_remaining_short">para encaixar</string>
+    <plurals name="game_remaining">
+        <item quantity="one">%1$d volume para encaixar</item>
+        <item quantity="other">%1$d volumes para encaixar</item>
+    </plurals>
+    <string name="tool_undo">Desfazer</string>
+    <string name="tool_hint">Dica</string>
+    <string name="tool_restart">Esvaziar</string>
+
+    <!-- Bandeau de conseil -->
+    <string name="lesson_drag">Arraste a mala para o porta-malas.</string>
+    <string name="lesson_rotate">Toque duas vezes num volume para girá-lo e depois solte.</string>
+    <string name="lesson_undo">Na dúvida? Desfazer é grátis e sem limite.</string>
+    <string name="lesson_galerie">O bagageiro do teto também conta: a esteira cabe lá em cima.</string>
+    <string name="lesson_fragile">O pacote frágil vai bem no alto: nada pode esmagá-lo.</string>
+    <string name="lesson_poulet">A galinha viaja junto a uma janela, para respirar.</string>
+    <string name="lesson_lourd">O galão é pesado: no piso do porta-malas, nunca no teto.</string>
+    <string name="lesson_malles">Chegaram os baús grandes: encaixe-os primeiro.</string>
+    <string name="refused_choose">Primeiro escolha um volume na calçada.</string>
+    <string name="refused_out">Está saindo para fora: tudo tem de caber no porta-malas ou no bagageiro.</string>
+    <string name="refused_overlap">Esse lugar já está ocupado.</string>
+    <string name="refused_fragile">Frágil: vai bem no alto, sem nada por cima.</string>
+    <string name="refused_poulet">A galinha precisa de ar: junto a uma janela do porta-malas.</string>
+    <string name="refused_lourd">Pesado demais para o teto: no piso do porta-malas.</string>
+    <string name="rule_fragile">Pacote frágil: bem no alto, nada por cima.</string>
+    <string name="rule_poulet">Galinha: junto a uma janela do porta-malas.</string>
+    <string name="rule_lourd">Galão pesado: no piso do porta-malas.</string>
+    <string name="hint_only_fit">Neste cantinho só cabe uma coisa: %1$s.</string>
+    <string name="hint_rule">«%1$s» tem sua regra e poucos lugares: vai primeiro.</string>
+    <string name="hint_biggest">Os grandes primeiro: «%1$s» aqui deixa espaço para os pequenos.</string>
+    <string name="hint_tight">Preencha o canto mais apertado: «%1$s» cabe na medida.</string>
+    <string name="hint_remove">Isso leva a um beco sem saída: tire «%1$s».</string>
+    <string name="hint_restart">Esta carga não leva a lugar nenhum: esvazie o táxi e recomece.</string>
+    <string name="hint_none">Nada a sugerir aqui: sua vez.</string>
+    <string name="dead_end">Daqui não dá mais para encaixar tudo. Desfaça ou tire um volume!</string>
+    <string name="upcoming">Nível %1$d: %2$s</string>
+    <string name="feature_fragile">os pacotes frágeis</string>
+    <string name="feature_poulet">as galinhas</string>
+    <string name="feature_lourd">os galões pesados</string>
+    <string name="feature_malles">os baús grandes</string>
+
+    <!-- Pause -->
+    <string name="pause_title">Pausa</string>
+    <string name="pause_saved">Sua partida está guardada, movimento a movimento.</string>
+    <string name="pause_resume">Continuar</string>
+    <string name="pause_restart">Recomeçar</string>
+    <string name="pause_home">Início</string>
+
+    <!-- Victoire -->
+    <string name="win_title_0">Porta-malas fechado!</string>
+    <string name="win_title_1">Tudo encaixado!</string>
+    <string name="win_title_2">Pé na estrada!</string>
+    <string name="win_title_3">Carga perfeita!</string>
+    <string name="win_title_4">Está firme!</string>
+    <string name="win_title_5">Boa viagem!</string>
+    <string name="win_title_6">Craque da bagagem!</string>
+    <string name="win_title_7">Nenhuma casa perdida!</string>
+    <plurals name="win_praise_3">
+        <item quantity="one">%1$d volume encaixado em %2$d movimentos, sem nenhuma ajuda.</item>
+        <item quantity="other">%1$d volumes encaixados em %2$d movimentos, sem nenhuma ajuda.</item>
+    </plurals>
+    <plurals name="win_praise_2">
+        <item quantity="one">%1$d volume encaixado sem nenhuma dica.</item>
+        <item quantity="other">%1$d volumes encaixados sem nenhuma dica.</item>
+    </plurals>
+    <plurals name="win_praise_1">
+        <item quantity="one">%1$d volume encaixado, com uma ajudinha.</item>
+        <item quantity="other">%1$d volumes encaixados, com uma ajudinha.</item>
+    </plurals>
+    <string name="win_chest_open">Etapa concluída! O carimbo «%1$s» entra no seu caderno.</string>
+    <string name="win_unlock">No próximo nível: %1$s.</string>
+    <string name="win_continue">Continuar</string>
+
+    <!-- Échec -->
+    <string name="lost_room_title">Sem espaço!</string>
+    <string name="lost_room_text">Não sobrou nenhum lugar possível para: %1$s.</string>
+    <string name="lost_hole_title">Um buraco perdido!</string>
+    <string name="lost_hole_text">Este buraco é pequeno demais para o menor volume que sobrou.</string>
+    <string name="lost_undo">Desfazer o último movimento</string>
+    <string name="lost_restart">Recomeçar</string>
+
+    <!-- Réglages -->
+    <string name="settings_title">Configurações</string>
+    <string name="settings_music">Música</string>
+    <string name="settings_sfx">Efeitos sonoros</string>
+    <string name="settings_haptics">Vibração</string>
+    <string name="how_title">Como jogar</string>
+    <string name="how_1">Arraste cada volume da calçada para o porta-malas ou para o bagageiro do teto. A sombra mostra onde ele vai cair antes de você soltar.</string>
+    <string name="how_2">Toque duas vezes num volume para girá-lo. Toque num volume já colocado para tirá-lo.</string>
+    <string name="how_3">Frágil no alto, galinha junto à janela, galão no piso do porta-malas. É preciso encaixar tudo, sem buracos.</string>
+    <string name="how_4">Desfazer, as dicas e recomeçar são grátis e sem limite.</string>
+    <string name="settings_fair">Aqui não há anúncios obrigatórios, vidas, espera nem conta. Tudo funciona offline.</string>
+    <string name="settings_reset">Apagar meu progresso</string>
+    <string name="settings_reset_confirm">Toque de novo para apagar tudo</string>
+    <string name="settings_version">Versão %1$s</string>
+
+    <!-- Carnet de route -->
+    <string name="album_title">Caderno de viagem</string>
+    <string name="album_progress">%1$d / %2$d níveis</string>
+    <string name="album_locked">Abre no nível %1$d</string>
+    <string name="album_stamp_done">Carimbo ganho</string>
+    <string name="album_stamp_todo">Carimbo a ganhar</string>
+    <plurals name="album_best_streak">
+        <item quantity="one">melhor sequência: %1$d dia</item>
+        <item quantity="other">melhor sequência: %1$d dias</item>
+    </plurals>
+    <plurals name="album_beyond">
+        <item quantity="one">E %1$d nível vencido além da estrada.</item>
+        <item quantity="other">E %1$d níveis vencidos além da estrada.</item>
+    </plurals>
+    <string name="settings_language">Idioma</string>
+    <string name="language_device">Idioma do telefone</string>
+</resources>

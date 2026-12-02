@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">واپس</string>
+
+    <!-- Accueil -->
+    <string name="home_resume">لیول %1$d دوبارہ شروع کریں</string>
+    <string name="home_daily_locked">آج کا سامان لیول %1$d سے</string>
+    <string name="home_daily_done">آج کا سامان لد گیا</string>
+    <string name="home_daily_pitch">ہر دن ایک ڈگی، سب کے لیے ایک جیسی</string>
+    <plurals name="stars">
+        <item quantity="one">%1$d ستارہ</item>
+        <item quantity="other">%1$d ستارے</item>
+    </plurals>
+    <plurals name="chest_in">
+        <item quantity="one">%1$d لیول بعد مہر</item>
+        <item quantity="other">%1$d لیول بعد مہر</item>
+    </plurals>
+    <plurals name="streak">
+        <item quantity="one">لگاتار %1$d دن</item>
+        <item quantity="other">لگاتار %1$d دن</item>
+    </plurals>
+
+    <!-- Étapes de la route -->
+    <string name="stage_0">صبح کا بازار</string>
+    <string name="stage_1">دریا کا کنارہ</string>
+    <string name="stage_2">پہاڑیوں والی سڑک</string>
+    <string name="stage_3">لال مٹی کی پگڈنڈی</string>
+    <string name="stage_4">بڑا چوراہا</string>
+    <string name="stage_5">اپنا گاؤں</string>
+
+    <!-- Bagages -->
+    <string name="kind_valise">سوٹ کیس</string>
+    <string name="kind_sac">تھیلا</string>
+    <string name="kind_bananes">کیلوں کا گچھا</string>
+    <string name="kind_natte">لپٹی چٹائی</string>
+    <string name="kind_carton">گتے کا ڈبا</string>
+    <string name="kind_fragile">نازک پارسل</string>
+    <string name="kind_poulet">مرغی</string>
+    <string name="kind_bidon">بھاری کنستر</string>
+    <plurals name="piece_label">
+        <item quantity="one">%1$s، %2$d خانہ</item>
+        <item quantity="other">%1$s، %2$d خانے</item>
+    </plurals>
+    <string name="piece_waiting">فٹ پاتھ پر</string>
+    <string name="piece_selected">چنا گیا، گھمانے کے لیے پھر چھوئیں</string>
+    <string name="piece_placed">ٹیکسی میں</string>
+    <string name="piece_advised">تجویز کردہ</string>
+    <string name="cell_label">خانہ %1$d، %2$d</string>
+    <string name="cell_galerie">چھت کا کیریئر</string>
+    <string name="cell_coffre">ڈگی</string>
+    <string name="cell_window">ڈگی، کھڑکی کے پاس</string>
+    <string name="cell_free">خالی</string>
+    <string name="cell_taken">بھرا ہوا: %1$s</string>
+    <string name="loading">بوک چاچا سامان تیار کر رہے ہیں…</string>
+
+    <!-- Partie -->
+    <string name="game_level">لیول %1$d</string>
+    <string name="game_daily">آج کا سامان</string>
+    <string name="game_hard">مشکل لیول</string>
+    <string name="game_beyond">راستے کے پار</string>
+    <string name="game_pause">وقفہ</string>
+    <string name="game_remaining_short">باقی</string>
+    <plurals name="game_remaining">
+        <item quantity="one">%1$d سامان رکھنا باقی</item>
+        <item quantity="other">%1$d سامان رکھنے باقی</item>
+    </plurals>
+    <string name="tool_undo">واپس لیں</string>
+    <string name="tool_hint">اشارہ</string>
+    <string name="tool_restart">خالی کریں</string>
+
+    <!-- Bandeau de conseil -->
+    <string name="lesson_drag">سوٹ کیس کو ڈگی میں کھینچیں۔</string>
+    <string name="lesson_rotate">سامان کو گھمانے کے لیے دو بار چھوئیں، پھر رکھ دیں۔</string>
+    <string name="lesson_undo">شک ہے؟ واپس لینا مفت اور بے حساب ہے۔</string>
+    <string name="lesson_galerie">چھت کا کیریئر بھی شمار ہوتا ہے: چٹائی وہاں آ جاتی ہے۔</string>
+    <string name="lesson_fragile">نازک پارسل سب سے اوپر جاتا ہے: اسے کچھ بھی دبا نہ پائے۔</string>
+    <string name="lesson_poulet">مرغی کھڑکی کے پاس بیٹھتی ہے، تاکہ سانس لے سکے۔</string>
+    <string name="lesson_lourd">کنستر بھاری ہے: ڈگی کے فرش پر، چھت پر کبھی نہیں۔</string>
+    <string name="lesson_malles">بڑے صندوق آ گئے: پہلے انہیں رکھیں۔</string>
+    <string name="refused_choose">پہلے فٹ پاتھ سے کوئی سامان چنیں۔</string>
+    <string name="refused_out">باہر نکل رہا ہے: سب کچھ ڈگی یا چھت کے کیریئر میں آنا چاہیے۔</string>
+    <string name="refused_overlap">یہ جگہ پہلے سے بھری ہے۔</string>
+    <string name="refused_fragile">نازک: سب سے اوپر، اس کے اوپر کچھ نہیں۔</string>
+    <string name="refused_poulet">مرغی کو ہوا چاہیے: ڈگی کی کھڑکی کے پاس۔</string>
+    <string name="refused_lourd">چھت کے لیے بہت بھاری: ڈگی کے فرش پر۔</string>
+    <string name="rule_fragile">نازک پارسل: سب سے اوپر، اوپر کچھ نہیں۔</string>
+    <string name="rule_poulet">مرغی: ڈگی کی کھڑکی کے پاس۔</string>
+    <string name="rule_lourd">بھاری کنستر: ڈگی کے فرش پر۔</string>
+    <string name="hint_only_fit">اس کونے میں بس یہی آتا ہے: %1$s۔</string>
+    <string name="hint_rule">”%1$s“ کا اپنا اصول ہے اور جگہیں کم: اسے پہلے رکھیں۔</string>
+    <string name="hint_biggest">پہلے بڑے: ”%1$s“ یہاں رکھنے سے چھوٹوں کے لیے جگہ بچتی ہے۔</string>
+    <string name="hint_tight">سب سے تنگ کونا بھریں: ”%1$s“ اس میں ٹھیک بیٹھتا ہے۔</string>
+    <string name="hint_remove">یہ چال بند گلی میں لے جاتی ہے: ”%1$s“ واپس اٹھائیں۔</string>
+    <string name="hint_restart">یہ لدائی کہیں نہیں پہنچے گی: ٹیکسی خالی کریں اور پھر شروع کریں۔</string>
+    <string name="hint_none">یہاں کوئی مشورہ نہیں: آپ کی باری۔</string>
+    <string name="dead_end">یہاں سے سب کچھ نہیں سما سکتا۔ ایک چال واپس لیں یا کوئی سامان اٹھائیں!</string>
+    <string name="upcoming">لیول %1$d: %2$s</string>
+    <string name="feature_fragile">نازک پارسل</string>
+    <string name="feature_poulet">مرغیاں</string>
+    <string name="feature_lourd">بھاری کنستر</string>
+    <string name="feature_malles">بڑے صندوق</string>
+
+    <!-- Pause -->
+    <string name="pause_title">وقفہ</string>
+    <string name="pause_saved">آپ کا کھیل ہر چال کے ساتھ محفوظ ہے۔</string>
+    <string name="pause_resume">جاری رکھیں</string>
+    <string name="pause_restart">نئے سرے سے شروع کریں</string>
+    <string name="pause_home">ہوم</string>
+
+    <!-- Victoire -->
+    <string name="win_title_0">ڈگی بند!</string>
+    <string name="win_title_1">سب سما گیا!</string>
+    <string name="win_title_2">چلو چلیں!</string>
+    <string name="win_title_3">بالکل درست لدائی!</string>
+    <string name="win_title_4">سب ٹکا ہے!</string>
+    <string name="win_title_5">سفر بخیر!</string>
+    <string name="win_title_6">ڈگی کے استاد!</string>
+    <string name="win_title_7">ایک بھی خانہ ضائع نہیں!</string>
+    <plurals name="win_praise_3">
+        <item quantity="one">%1$d سامان %2$d چالوں میں رکھا، بغیر کسی مدد کے۔</item>
+        <item quantity="other">%1$d سامان %2$d چالوں میں رکھے، بغیر کسی مدد کے۔</item>
+    </plurals>
+    <plurals name="win_praise_2">
+        <item quantity="one">%1$d سامان بغیر ایک بھی اشارے کے رکھا۔</item>
+        <item quantity="other">%1$d سامان بغیر ایک بھی اشارے کے رکھے۔</item>
+    </plurals>
+    <plurals name="win_praise_1">
+        <item quantity="one">%1$d سامان رکھا، تھوڑی سی مدد کے ساتھ۔</item>
+        <item quantity="other">%1$d سامان رکھے، تھوڑی سی مدد کے ساتھ۔</item>
+    </plurals>
+    <string name="win_chest_open">پڑاؤ مکمل! ”%1$s“ کی مہر آپ کی ڈائری میں شامل ہو گئی۔</string>
+    <string name="win_unlock">اگلے لیول میں: %1$s۔</string>
+    <string name="win_continue">آگے بڑھیں</string>
+
+    <!-- Échec -->
+    <string name="lost_room_title">جگہ نہیں بچی!</string>
+    <string name="lost_room_text">اس کے لیے کوئی جگہ نہیں بچی: %1$s۔</string>
+    <string name="lost_hole_title">بیکار خالی جگہ!</string>
+    <string name="lost_hole_text">یہ خالی جگہ بچے ہوئے سب سے چھوٹے سامان کے لیے بھی بہت چھوٹی ہے۔</string>
+    <string name="lost_undo">آخری چال واپس لیں</string>
+    <string name="lost_restart">نئے سرے سے شروع کریں</string>
+
+    <!-- Réglages -->
+    <string name="settings_title">ترتیبات</string>
+    <string name="settings_music">موسیقی</string>
+    <string name="settings_sfx">صوتی اثرات</string>
+    <string name="settings_haptics">تھرتھراہٹ</string>
+    <string name="how_title">کیسے کھیلیں</string>
+    <string name="how_1">ہر سامان کو فٹ پاتھ سے ڈگی یا چھت کے کیریئر میں کھینچیں۔ چھوڑنے سے پہلے سایہ دکھاتا ہے کہ وہ کہاں گرے گا۔</string>
+    <string name="how_2">سامان گھمانے کے لیے دو بار چھوئیں۔ رکھا ہوا سامان واپس اٹھانے کے لیے اسے چھوئیں۔</string>
+    <string name="how_3">نازک سب سے اوپر، مرغی کھڑکی کے پاس، کنستر ڈگی کے فرش پر۔ سب کچھ رکھنا ہے، کوئی خالی جگہ چھوڑے بغیر۔</string>
+    <string name="how_4">واپس لینا، اشارہ اور نئے سرے سے شروع کرنا مفت اور بے حساب ہیں۔</string>
+    <string name="settings_fair">یہاں نہ زبردستی کے اشتہار، نہ جانیں، نہ انتظار، نہ اکاؤنٹ۔ سب کچھ آف لائن چلتا ہے۔</string>
+    <string name="settings_reset">میری پیش رفت مٹائیں</string>
+    <string name="settings_reset_confirm">سب مٹانے کے لیے دوبارہ چھوئیں</string>
+    <string name="settings_version">ورژن %1$s</string>
+
+    <!-- Carnet de route -->
+    <string name="album_title">سفر کی ڈائری</string>
+    <string name="album_progress">%1$d / %2$d لیول</string>
+    <string name="album_locked">لیول %1$d پر کھلے گا</string>
+    <string name="album_stamp_done">مہر مل گئی</string>
+    <string name="album_stamp_todo">مہر ابھی جیتنی ہے</string>
+    <plurals name="album_best_streak">
+        <item quantity="one">سب سے لمبا سلسلہ: %1$d دن</item>
+        <item quantity="other">سب سے لمبا سلسلہ: %1$d دن</item>
+    </plurals>
+    <plurals name="album_beyond">
+        <item quantity="one">اور راستے کے پار %1$d لیول جیتا۔</item>
+        <item quantity="other">اور راستے کے پار %1$d لیول جیتے۔</item>
+    </plurals>
+    <string name="settings_language">زبان</string>
+    <string name="language_device">فون کی زبان</string>
+</resources>
