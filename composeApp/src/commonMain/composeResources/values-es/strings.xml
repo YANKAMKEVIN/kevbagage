@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">Volver</string>
+
+    <!-- Accueil -->
+    <string name="home_resume">Seguir en el nivel %1$d</string>
+    <string name="home_daily_locked">Carga del día desde el nivel %1$d</string>
+    <string name="home_daily_done">Carga del día superada</string>
+    <string name="home_daily_pitch">Un maletero al día, el mismo para todos</string>
+    <plurals name="stars">
+        <item quantity="one">%1$d estrella</item>
+        <item quantity="other">%1$d estrellas</item>
+    </plurals>
+    <plurals name="chest_in">
+        <item quantity="one">Sello en %1$d nivel</item>
+        <item quantity="other">Sello en %1$d niveles</item>
+    </plurals>
+    <plurals name="streak">
+        <item quantity="one">%1$d día seguido</item>
+        <item quantity="other">%1$d días seguidos</item>
+    </plurals>
+
+    <!-- Étapes de la route -->
+    <string name="stage_0">El mercado de la mañana</string>
+    <string name="stage_1">La orilla del río</string>
+    <string name="stage_2">La carretera de las colinas</string>
+    <string name="stage_3">La pista roja</string>
+    <string name="stage_4">El gran cruce</string>
+    <string name="stage_5">El pueblo natal</string>
+
+    <!-- Bagages -->
+    <string name="kind_valise">Maleta</string>
+    <string name="kind_sac">Bolsa</string>
+    <string name="kind_bananes">Racimo de plátanos</string>
+    <string name="kind_natte">Estera enrollada</string>
+    <string name="kind_carton">Caja</string>
+    <string name="kind_fragile">Paquete frágil</string>
+    <string name="kind_poulet">Gallina</string>
+    <string name="kind_bidon">Bidón pesado</string>
+    <plurals name="piece_label">
+        <item quantity="one">%1$s, %2$d casilla</item>
+        <item quantity="other">%1$s, %2$d casillas</item>
+    </plurals>
+    <string name="piece_waiting">en la acera</string>
+    <string name="piece_selected">elegido, toca otra vez para girarlo</string>
+    <string name="piece_placed">en el taxi</string>
+    <string name="piece_advised">recomendado</string>
+    <string name="cell_label">Casilla %1$d, %2$d</string>
+    <string name="cell_galerie">baca</string>
+    <string name="cell_coffre">maletero</string>
+    <string name="cell_window">maletero, junto a la ventanilla</string>
+    <string name="cell_free">libre</string>
+    <string name="cell_taken">ocupada: %1$s</string>
+    <string name="loading">Tío Bouc prepara el equipaje…</string>
+
+    <!-- Partie -->
+    <string name="game_level">Nivel %1$d</string>
+    <string name="game_daily">Carga del día</string>
+    <string name="game_hard">Nivel difícil</string>
+    <string name="game_beyond">Más allá del camino</string>
+    <string name="game_pause">Pausa</string>
+    <string name="game_remaining_short">por colocar</string>
+    <plurals name="game_remaining">
+        <item quantity="one">%1$d bulto por colocar</item>
+        <item quantity="other">%1$d bultos por colocar</item>
+    </plurals>
+    <string name="tool_undo">Deshacer</string>
+    <string name="tool_hint">Pista</string>
+    <string name="tool_restart">Vaciar</string>
+
+    <!-- Bandeau de conseil -->
+    <string name="lesson_drag">Arrastra la maleta al maletero.</string>
+    <string name="lesson_rotate">Toca dos veces un bulto para girarlo y luego colócalo.</string>
+    <string name="lesson_undo">¿Dudas? Deshacer es gratis y sin límite.</string>
+    <string name="lesson_galerie">La baca también cuenta: la estera cabe ahí arriba.</string>
+    <string name="lesson_fragile">El paquete frágil va arriba del todo: nada debe aplastarlo.</string>
+    <string name="lesson_poulet">La gallina viaja junto a una ventanilla, para respirar.</string>
+    <string name="lesson_lourd">El bidón pesa: al suelo del maletero, nunca en el techo.</string>
+    <string name="lesson_malles">Llegan los baúles grandes: colócalos primero.</string>
+    <string name="refused_choose">Primero elige un bulto de la acera.</string>
+    <string name="refused_out">Se sale: todo debe caber en el maletero o en la baca.</string>
+    <string name="refused_overlap">Ese sitio ya está ocupado.</string>
+    <string name="refused_fragile">Frágil: va arriba del todo, sin nada encima.</string>
+    <string name="refused_poulet">La gallina necesita aire: junto a una ventanilla del maletero.</string>
+    <string name="refused_lourd">Demasiado pesado para el techo: al suelo del maletero.</string>
+    <string name="rule_fragile">Paquete frágil: arriba del todo, nada encima.</string>
+    <string name="rule_poulet">Gallina: junto a una ventanilla del maletero.</string>
+    <string name="rule_lourd">Bidón pesado: en el suelo del maletero.</string>
+    <string name="hint_only_fit">En este rincón solo cabe una cosa: %1$s.</string>
+    <string name="hint_rule">«%1$s» tiene su regla y pocos sitios: va primero.</string>
+    <string name="hint_biggest">Primero los grandes: «%1$s» aquí deja sitio a los pequeños.</string>
+    <string name="hint_tight">Llena el rincón más estrecho: «%1$s» cabe justo.</string>
+    <string name="hint_remove">Esto lleva a un callejón sin salida: retira «%1$s».</string>
+    <string name="hint_restart">Esta carga no lleva a ninguna parte: vacía el taxi y empieza de nuevo.</string>
+    <string name="hint_none">Nada que sugerir aquí: te toca a ti.</string>
+    <string name="dead_end">Desde aquí ya no cabe todo. ¡Deshaz o retira un bulto!</string>
+    <string name="upcoming">Nivel %1$d: %2$s</string>
+    <string name="feature_fragile">los paquetes frágiles</string>
+    <string name="feature_poulet">las gallinas</string>
+    <string name="feature_lourd">los bidones pesados</string>
+    <string name="feature_malles">los baúles grandes</string>
+
+    <!-- Pause -->
+    <string name="pause_title">Pausa</string>
+    <string name="pause_saved">Tu partida está guardada, movimiento a movimiento.</string>
+    <string name="pause_resume">Continuar</string>
+    <string name="pause_restart">Empezar de nuevo</string>
+    <string name="pause_home">Inicio</string>
+
+    <!-- Victoire -->
+    <string name="win_title_0">¡Maletero cerrado!</string>
+    <string name="win_title_1">¡Todo colocado!</string>
+    <string name="win_title_2">¡En marcha!</string>
+    <string name="win_title_3">¡Carga perfecta!</string>
+    <string name="win_title_4">¡Aguanta!</string>
+    <string name="win_title_5">¡Buen viaje!</string>
+    <string name="win_title_6">¡As del maletero!</string>
+    <string name="win_title_7">¡Ni una casilla perdida!</string>
+    <plurals name="win_praise_3">
+        <item quantity="one">%1$d bulto colocado en %2$d movimientos, sin ninguna ayuda.</item>
+        <item quantity="other">%1$d bultos colocados en %2$d movimientos, sin ninguna ayuda.</item>
+    </plurals>
+    <plurals name="win_praise_2">
+        <item quantity="one">%1$d bulto colocado sin una sola pista.</item>
+        <item quantity="other">%1$d bultos colocados sin una sola pista.</item>
+    </plurals>
+    <plurals name="win_praise_1">
+        <item quantity="one">%1$d bulto colocado, con una ayudita.</item>
+        <item quantity="other">%1$d bultos colocados, con una ayudita.</item>
+    </plurals>
+    <string name="win_chest_open">¡Etapa superada! El sello «%1$s» se suma a tu cuaderno.</string>
+    <string name="win_unlock">En el próximo nivel: %1$s.</string>
+    <string name="win_continue">Continuar</string>
+
+    <!-- Échec -->
+    <string name="lost_room_title">¡No queda sitio!</string>
+    <string name="lost_room_text">No queda ningún sitio posible para: %1$s.</string>
+    <string name="lost_hole_title">¡Un hueco perdido!</string>
+    <string name="lost_hole_text">Este hueco es demasiado pequeño para el bulto más pequeño que queda.</string>
+    <string name="lost_undo">Deshacer el último movimiento</string>
+    <string name="lost_restart">Empezar de nuevo</string>
+
+    <!-- Réglages -->
+    <string name="settings_title">Ajustes</string>
+    <string name="settings_music">Música</string>
+    <string name="settings_sfx">Efectos de sonido</string>
+    <string name="settings_haptics">Vibración</string>
+    <string name="how_title">Cómo se juega</string>
+    <string name="how_1">Arrastra cada bulto de la acera al maletero o a la baca. La silueta te muestra dónde caerá antes de soltarlo.</string>
+    <string name="how_2">Toca dos veces un bulto para girarlo. Toca un bulto colocado para retirarlo.</string>
+    <string name="how_3">Lo frágil arriba, la gallina junto a una ventanilla, el bidón en el suelo del maletero. Hay que colocarlo todo, sin huecos.</string>
+    <string name="how_4">Deshacer, las pistas y empezar de nuevo son gratis y sin límite.</string>
+    <string name="settings_fair">Aquí no hay anuncios obligatorios, ni vidas, ni esperas, ni cuentas. Todo funciona sin conexión.</string>
+    <string name="settings_reset">Borrar mi progreso</string>
+    <string name="settings_reset_confirm">Toca otra vez para borrarlo todo</string>
+    <string name="settings_version">Versión %1$s</string>
+
+    <!-- Carnet de route -->
+    <string name="album_title">Cuaderno de viaje</string>
+    <string name="album_progress">%1$d / %2$d niveles</string>
+    <string name="album_locked">Se abre en el nivel %1$d</string>
+    <string name="album_stamp_done">Sello conseguido</string>
+    <string name="album_stamp_todo">Sello por ganar</string>
+    <plurals name="album_best_streak">
+        <item quantity="one">mejor racha: %1$d día</item>
+        <item quantity="other">mejor racha: %1$d días</item>
+    </plurals>
+    <plurals name="album_beyond">
+        <item quantity="one">Y %1$d nivel ganado más allá del camino.</item>
+        <item quantity="other">Y %1$d niveles ganados más allá del camino.</item>
+    </plurals>
+    <string name="settings_language">Idioma</string>
+    <string name="language_device">Idioma del teléfono</string>
+</resources>

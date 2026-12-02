@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">Back</string>
+
+    <!-- Accueil -->
+    <string name="home_resume">Resume level %1$d</string>
+    <string name="home_daily_locked">Load of the day from level %1$d</string>
+    <string name="home_daily_done">Load of the day complete</string>
+    <string name="home_daily_pitch">One boot a day, the same for everyone</string>
+    <plurals name="stars">
+        <item quantity="one">%1$d star</item>
+        <item quantity="other">%1$d stars</item>
+    </plurals>
+    <plurals name="chest_in">
+        <item quantity="one">Stamp in %1$d level</item>
+        <item quantity="other">Stamp in %1$d levels</item>
+    </plurals>
+    <plurals name="streak">
+        <item quantity="one">%1$d day in a row</item>
+        <item quantity="other">%1$d days in a row</item>
+    </plurals>
+
+    <!-- Étapes de la route -->
+    <string name="stage_0">The morning market</string>
+    <string name="stage_1">The riverbank</string>
+    <string name="stage_2">The hill road</string>
+    <string name="stage_3">The red dirt track</string>
+    <string name="stage_4">The big crossroads</string>
+    <string name="stage_5">The home village</string>
+
+    <!-- Bagages -->
+    <string name="kind_valise">Suitcase</string>
+    <string name="kind_sac">Bag</string>
+    <string name="kind_bananes">Bunch of bananas</string>
+    <string name="kind_natte">Rolled mat</string>
+    <string name="kind_carton">Box</string>
+    <string name="kind_fragile">Fragile parcel</string>
+    <string name="kind_poulet">Chicken</string>
+    <string name="kind_bidon">Heavy jerrycan</string>
+    <plurals name="piece_label">
+        <item quantity="one">%1$s, %2$d square</item>
+        <item quantity="other">%1$s, %2$d squares</item>
+    </plurals>
+    <string name="piece_waiting">on the pavement</string>
+    <string name="piece_selected">picked, tap again to turn it</string>
+    <string name="piece_placed">in the taxi</string>
+    <string name="piece_advised">suggested</string>
+    <string name="cell_label">Square %1$d, %2$d</string>
+    <string name="cell_galerie">roof rack</string>
+    <string name="cell_coffre">boot</string>
+    <string name="cell_window">boot, by the window</string>
+    <string name="cell_free">free</string>
+    <string name="cell_taken">taken: %1$s</string>
+    <string name="loading">Uncle Bouc is getting the luggage ready…</string>
+
+    <!-- Partie -->
+    <string name="game_level">Level %1$d</string>
+    <string name="game_daily">Load of the day</string>
+    <string name="game_hard">Tough level</string>
+    <string name="game_beyond">Beyond the road</string>
+    <string name="game_pause">Pause</string>
+    <string name="game_remaining_short">to pack</string>
+    <plurals name="game_remaining">
+        <item quantity="one">%1$d item to pack</item>
+        <item quantity="other">%1$d items to pack</item>
+    </plurals>
+    <string name="tool_undo">Undo</string>
+    <string name="tool_hint">Hint</string>
+    <string name="tool_restart">Unload</string>
+
+    <!-- Bandeau de conseil -->
+    <string name="lesson_drag">Drag the suitcase into the boot.</string>
+    <string name="lesson_rotate">Tap an item twice to turn it, then put it down.</string>
+    <string name="lesson_undo">Not sure? Undo is free and unlimited.</string>
+    <string name="lesson_galerie">The roof rack counts too: the mat fits up there.</string>
+    <string name="lesson_fragile">The fragile parcel rides right on top: nothing may squash it.</string>
+    <string name="lesson_poulet">The chicken rides by a window, so it can breathe.</string>
+    <string name="lesson_lourd">The jerrycan is heavy: on the boot floor, never on the roof.</string>
+    <string name="lesson_malles">Here come the big trunks: pack them first.</string>
+    <string name="refused_choose">First pick an item from the pavement.</string>
+    <string name="refused_out">It sticks out: everything must fit in the boot or on the roof rack.</string>
+    <string name="refused_overlap">That spot is already taken.</string>
+    <string name="refused_fragile">Fragile: it goes right on top, with nothing above it.</string>
+    <string name="refused_poulet">The chicken needs air: by a window in the boot.</string>
+    <string name="refused_lourd">Too heavy for the roof: on the boot floor.</string>
+    <string name="rule_fragile">Fragile parcel: right on top, nothing above.</string>
+    <string name="rule_poulet">Chicken: by a window in the boot.</string>
+    <string name="rule_lourd">Heavy jerrycan: on the boot floor.</string>
+    <string name="hint_only_fit">Only one thing fits this nook: %1$s.</string>
+    <string name="hint_rule">“%1$s” has its own rule and few spots: pack it first.</string>
+    <string name="hint_biggest">Big ones first: “%1$s” here leaves room for the small ones.</string>
+    <string name="hint_tight">Fill the tightest corner: “%1$s” fits just right.</string>
+    <string name="hint_remove">This move leads to a dead end: take back “%1$s”.</string>
+    <string name="hint_restart">This load is going nowhere: unload the taxi and start again.</string>
+    <string name="hint_none">Nothing to suggest here: your move.</string>
+    <string name="dead_end">No way to fit everything from here. Undo or take an item back!</string>
+    <string name="upcoming">Level %1$d: %2$s</string>
+    <string name="feature_fragile">fragile parcels</string>
+    <string name="feature_poulet">chickens</string>
+    <string name="feature_lourd">heavy jerrycans</string>
+    <string name="feature_malles">big trunks</string>
+
+    <!-- Pause -->
+    <string name="pause_title">Pause</string>
+    <string name="pause_saved">Your game is saved, move by move.</string>
+    <string name="pause_resume">Resume</string>
+    <string name="pause_restart">Start over</string>
+    <string name="pause_home">Home</string>
+
+    <!-- Victoire -->
+    <string name="win_title_0">Boot shut!</string>
+    <string name="win_title_1">All packed!</string>
+    <string name="win_title_2">Off we go!</string>
+    <string name="win_title_3">Perfect load!</string>
+    <string name="win_title_4">It holds!</string>
+    <string name="win_title_5">Safe travels!</string>
+    <string name="win_title_6">Packing ace!</string>
+    <string name="win_title_7">Not a square wasted!</string>
+    <plurals name="win_praise_3">
+        <item quantity="one">%1$d item packed in %2$d moves, no help at all.</item>
+        <item quantity="other">%1$d items packed in %2$d moves, no help at all.</item>
+    </plurals>
+    <plurals name="win_praise_2">
+        <item quantity="one">%1$d item packed without a single hint.</item>
+        <item quantity="other">%1$d items packed without a single hint.</item>
+    </plurals>
+    <plurals name="win_praise_1">
+        <item quantity="one">%1$d item packed, with a little help.</item>
+        <item quantity="other">%1$d items packed, with a little help.</item>
+    </plurals>
+    <string name="win_chest_open">Leg complete! The “%1$s” stamp joins your notebook.</string>
+    <string name="win_unlock">Next level: %1$s.</string>
+    <string name="win_continue">Continue</string>
+
+    <!-- Échec -->
+    <string name="lost_room_title">Out of room!</string>
+    <string name="lost_room_text">There’s no spot left for: %1$s.</string>
+    <string name="lost_hole_title">A wasted gap!</string>
+    <string name="lost_hole_text">This gap is too small for the smallest item left.</string>
+    <string name="lost_undo">Undo the last move</string>
+    <string name="lost_restart">Start over</string>
+
+    <!-- Réglages -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_music">Music</string>
+    <string name="settings_sfx">Sound effects</string>
+    <string name="settings_haptics">Vibration</string>
+    <string name="how_title">How to play</string>
+    <string name="how_1">Drag each item from the pavement into the boot or onto the roof rack. The ghost shows where it will land before you let go.</string>
+    <string name="how_2">Tap an item twice to turn it. Tap a placed item to take it back.</string>
+    <string name="how_3">Fragile on top, chicken by a window, jerrycan on the boot floor. Everything must fit, with no gaps.</string>
+    <string name="how_4">Undo, hints and starting over are free and unlimited.</string>
+    <string name="settings_fair">No forced ads, no lives, no waiting, no account. Everything works offline.</string>
+    <string name="settings_reset">Erase my progress</string>
+    <string name="settings_reset_confirm">Tap again to erase everything</string>
+    <string name="settings_version">Version %1$s</string>
+
+    <!-- Carnet de route -->
+    <string name="album_title">Road notebook</string>
+    <string name="album_progress">%1$d / %2$d levels</string>
+    <string name="album_locked">Opens at level %1$d</string>
+    <string name="album_stamp_done">Stamp earned</string>
+    <string name="album_stamp_todo">Stamp to earn</string>
+    <plurals name="album_best_streak">
+        <item quantity="one">best streak: %1$d day</item>
+        <item quantity="other">best streak: %1$d days</item>
+    </plurals>
+    <plurals name="album_beyond">
+        <item quantity="one">And %1$d level won beyond the road.</item>
+        <item quantity="other">And %1$d levels won beyond the road.</item>
+    </plurals>
+    <string name="settings_language">Language</string>
+    <string name="language_device">Phone language</string>
+</resources>

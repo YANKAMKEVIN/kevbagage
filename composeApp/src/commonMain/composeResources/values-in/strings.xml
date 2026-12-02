@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">Kembali</string>
+
+    <!-- Accueil -->
+    <string name="home_resume">Lanjutkan level %1$d</string>
+    <string name="home_daily_locked">Muatan harian mulai level %1$d</string>
+    <string name="home_daily_done">Muatan harian selesai</string>
+    <string name="home_daily_pitch">Satu bagasi sehari, sama untuk semua</string>
+    <plurals name="stars">
+        <item quantity="other">%1$d bintang</item>
+    </plurals>
+    <plurals name="chest_in">
+        <item quantity="other">Cap dalam %1$d level</item>
+    </plurals>
+    <plurals name="streak">
+        <item quantity="other">%1$d hari berturut-turut</item>
+    </plurals>
+
+    <!-- Étapes de la route -->
+    <string name="stage_0">Pasar pagi</string>
+    <string name="stage_1">Tepi sungai</string>
+    <string name="stage_2">Jalan perbukitan</string>
+    <string name="stage_3">Jalan tanah merah</string>
+    <string name="stage_4">Perempatan besar</string>
+    <string name="stage_5">Kampung halaman</string>
+
+    <!-- Bagages -->
+    <string name="kind_valise">Koper</string>
+    <string name="kind_sac">Tas</string>
+    <string name="kind_bananes">Tandan pisang</string>
+    <string name="kind_natte">Tikar gulung</string>
+    <string name="kind_carton">Kardus</string>
+    <string name="kind_fragile">Paket mudah pecah</string>
+    <string name="kind_poulet">Ayam</string>
+    <string name="kind_bidon">Jeriken berat</string>
+    <plurals name="piece_label">
+        <item quantity="other">%1$s, %2$d kotak</item>
+    </plurals>
+    <string name="piece_waiting">di trotoar</string>
+    <string name="piece_selected">dipilih, sentuh lagi untuk memutar</string>
+    <string name="piece_placed">di dalam taksi</string>
+    <string name="piece_advised">disarankan</string>
+    <string name="cell_label">Kotak %1$d, %2$d</string>
+    <string name="cell_galerie">rak atap</string>
+    <string name="cell_coffre">bagasi</string>
+    <string name="cell_window">bagasi, dekat jendela</string>
+    <string name="cell_free">kosong</string>
+    <string name="cell_taken">terisi: %1$s</string>
+    <string name="loading">Om Bouc sedang menyiapkan barang bawaan…</string>
+
+    <!-- Partie -->
+    <string name="game_level">Level %1$d</string>
+    <string name="game_daily">Muatan harian</string>
+    <string name="game_hard">Level sulit</string>
+    <string name="game_beyond">Di luar jalur</string>
+    <string name="game_pause">Jeda</string>
+    <string name="game_remaining_short">tersisa</string>
+    <plurals name="game_remaining">
+        <item quantity="other">%1$d barang lagi</item>
+    </plurals>
+    <string name="tool_undo">Batalkan</string>
+    <string name="tool_hint">Petunjuk</string>
+    <string name="tool_restart">Kosongkan</string>
+
+    <!-- Bandeau de conseil -->
+    <string name="lesson_drag">Seret koper ke dalam bagasi.</string>
+    <string name="lesson_rotate">Sentuh barang dua kali untuk memutarnya, lalu letakkan.</string>
+    <string name="lesson_undo">Ragu? Batalkan gratis dan tanpa batas.</string>
+    <string name="lesson_galerie">Rak atap juga terpakai: tikar muat di atas sana.</string>
+    <string name="lesson_fragile">Paket mudah pecah ditaruh paling atas: tak boleh tertindih apa pun.</string>
+    <string name="lesson_poulet">Ayam duduk dekat jendela, supaya bisa bernapas.</string>
+    <string name="lesson_lourd">Jeriken itu berat: di lantai bagasi, jangan di atap.</string>
+    <string name="lesson_malles">Peti-peti besar datang: masukkan dulu.</string>
+    <string name="refused_choose">Pilih dulu barang di trotoar.</string>
+    <string name="refused_out">Kelebihan: semuanya harus muat di bagasi atau di rak atap.</string>
+    <string name="refused_overlap">Tempat itu sudah terisi.</string>
+    <string name="refused_fragile">Mudah pecah: taruh paling atas, tanpa apa pun di atasnya.</string>
+    <string name="refused_poulet">Ayam butuh udara: dekat jendela bagasi.</string>
+    <string name="refused_lourd">Terlalu berat untuk atap: di lantai bagasi.</string>
+    <string name="rule_fragile">Paket mudah pecah: paling atas, tak ada apa pun di atasnya.</string>
+    <string name="rule_poulet">Ayam: dekat jendela bagasi.</string>
+    <string name="rule_lourd">Jeriken berat: di lantai bagasi.</string>
+    <string name="hint_only_fit">Sudut ini hanya muat satu: %1$s.</string>
+    <string name="hint_rule">“%1$s” punya aturan sendiri dan sedikit tempat: masukkan dulu.</string>
+    <string name="hint_biggest">Yang besar dulu: “%1$s” di sini menyisakan tempat untuk yang kecil.</string>
+    <string name="hint_tight">Isi sudut yang paling sempit: “%1$s” pas di situ.</string>
+    <string name="hint_remove">Langkah ini menemui jalan buntu: ambil lagi “%1$s”.</string>
+    <string name="hint_restart">Muatan ini tak akan berhasil: kosongkan taksi dan mulai lagi.</string>
+    <string name="hint_none">Tak ada saran di sini: giliranmu.</string>
+    <string name="dead_end">Dari sini semuanya tak bisa muat lagi. Batalkan atau ambil lagi satu barang!</string>
+    <string name="upcoming">Level %1$d: %2$s</string>
+    <string name="feature_fragile">paket mudah pecah</string>
+    <string name="feature_poulet">ayam</string>
+    <string name="feature_lourd">jeriken berat</string>
+    <string name="feature_malles">peti besar</string>
+
+    <!-- Pause -->
+    <string name="pause_title">Jeda</string>
+    <string name="pause_saved">Permainanmu tersimpan, langkah demi langkah.</string>
+    <string name="pause_resume">Lanjutkan</string>
+    <string name="pause_restart">Mulai lagi</string>
+    <string name="pause_home">Beranda</string>
+
+    <!-- Victoire -->
+    <string name="win_title_0">Bagasi tertutup!</string>
+    <string name="win_title_1">Semua masuk!</string>
+    <string name="win_title_2">Ayo berangkat!</string>
+    <string name="win_title_3">Muatan sempurna!</string>
+    <string name="win_title_4">Kokoh!</string>
+    <string name="win_title_5">Selamat jalan!</string>
+    <string name="win_title_6">Jago bagasi!</string>
+    <string name="win_title_7">Tak ada kotak tersisa!</string>
+    <plurals name="win_praise_3">
+        <item quantity="other">%1$d barang masuk dalam %2$d langkah, tanpa bantuan sama sekali.</item>
+    </plurals>
+    <plurals name="win_praise_2">
+        <item quantity="other">%1$d barang masuk tanpa satu petunjuk pun.</item>
+    </plurals>
+    <plurals name="win_praise_1">
+        <item quantity="other">%1$d barang masuk, dengan sedikit bantuan.</item>
+    </plurals>
+    <string name="win_chest_open">Etape selesai! Cap “%1$s” masuk ke buku catatanmu.</string>
+    <string name="win_unlock">Di level berikutnya: %1$s.</string>
+    <string name="win_continue">Lanjut</string>
+
+    <!-- Échec -->
+    <string name="lost_room_title">Tak ada tempat!</string>
+    <string name="lost_room_text">Tak ada lagi tempat yang mungkin untuk: %1$s.</string>
+    <string name="lost_hole_title">Ada celah sia-sia!</string>
+    <string name="lost_hole_text">Celah ini terlalu kecil untuk barang terkecil yang tersisa.</string>
+    <string name="lost_undo">Batalkan langkah terakhir</string>
+    <string name="lost_restart">Mulai lagi</string>
+
+    <!-- Réglages -->
+    <string name="settings_title">Pengaturan</string>
+    <string name="settings_music">Musik</string>
+    <string name="settings_sfx">Efek suara</string>
+    <string name="settings_haptics">Getaran</string>
+    <string name="how_title">Cara bermain</string>
+    <string name="how_1">Seret tiap barang dari trotoar ke bagasi atau rak atap. Bayangannya menunjukkan tempat barang mendarat sebelum kamu melepasnya.</string>
+    <string name="how_2">Sentuh barang dua kali untuk memutarnya. Sentuh barang yang sudah ditaruh untuk mengambilnya lagi.</string>
+    <string name="how_3">Yang mudah pecah di atas, ayam dekat jendela, jeriken di lantai bagasi. Semua harus masuk, tanpa celah.</string>
+    <string name="how_4">Batalkan, petunjuk, dan mulai lagi gratis tanpa batas.</string>
+    <string name="settings_fair">Di sini tak ada iklan paksa, nyawa, waktu tunggu, atau akun. Semua bisa dimainkan offline.</string>
+    <string name="settings_reset">Hapus kemajuanku</string>
+    <string name="settings_reset_confirm">Sentuh sekali lagi untuk menghapus semua</string>
+    <string name="settings_version">Versi %1$s</string>
+
+    <!-- Carnet de route -->
+    <string name="album_title">Buku catatan perjalanan</string>
+    <string name="album_progress">%1$d / %2$d level</string>
+    <string name="album_locked">Terbuka di level %1$d</string>
+    <string name="album_stamp_done">Cap didapat</string>
+    <string name="album_stamp_todo">Cap belum didapat</string>
+    <plurals name="album_best_streak">
+        <item quantity="other">rekor beruntun: %1$d hari</item>
+    </plurals>
+    <plurals name="album_beyond">
+        <item quantity="other">Dan %1$d level dimenangkan di luar jalur.</item>
+    </plurals>
+    <string name="settings_language">Bahasa</string>
+    <string name="language_device">Bahasa ponsel</string>
+</resources>

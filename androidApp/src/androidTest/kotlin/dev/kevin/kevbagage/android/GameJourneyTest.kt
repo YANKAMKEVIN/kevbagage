@@ -31,6 +31,9 @@ import dev.kevin.kevbagage.domain.repository.ProgressRepository
 import dev.kevin.kevbagage.domain.rules.Rules
 import dev.kevin.kevbagage.domain.solver.Solver
 import dev.kevin.kevbagage.domain.solver.Step
+import dev.kevin.kit.i18n.AppLanguage
+import dev.kevin.kit.i18n.LanguagePreference
+import dev.kevin.kit.ui.AndroidStore
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -65,6 +68,8 @@ class GameJourneyTest {
             .edit()
             .clear()
             .commit()
+        // La CI tourne en anglais : on fixe le français, langue des textes vérifiés.
+        LanguagePreference(AndroidStore(context, "kevbagage")).select(AppLanguage.FRENCH)
         launchedAt = SystemClock.elapsedRealtime()
         scenario = ActivityScenario.launch(Intent(context, MainActivity::class.java).putExtra(MainActivity.EXTRA_FAST, true))
     }

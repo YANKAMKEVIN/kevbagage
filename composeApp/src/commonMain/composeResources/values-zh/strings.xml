@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">返回</string>
+
+    <!-- Accueil -->
+    <string name="home_resume">继续第 %1$d 关</string>
+    <string name="home_daily_locked">第 %1$d 关起开放每日装车</string>
+    <string name="home_daily_done">每日装车已完成</string>
+    <string name="home_daily_pitch">每天一个后备箱，人人相同</string>
+    <plurals name="stars">
+        <item quantity="other">%1$d 颗星</item>
+    </plurals>
+    <plurals name="chest_in">
+        <item quantity="other">再过 %1$d 关得印章</item>
+    </plurals>
+    <plurals name="streak">
+        <item quantity="other">连续 %1$d 天</item>
+    </plurals>
+
+    <!-- Étapes de la route -->
+    <string name="stage_0">早市</string>
+    <string name="stage_1">河岸</string>
+    <string name="stage_2">山间公路</string>
+    <string name="stage_3">红土路</string>
+    <string name="stage_4">大路口</string>
+    <string name="stage_5">故乡村庄</string>
+
+    <!-- Bagages -->
+    <string name="kind_valise">行李箱</string>
+    <string name="kind_sac">背包</string>
+    <string name="kind_bananes">一串香蕉</string>
+    <string name="kind_natte">卷起的草席</string>
+    <string name="kind_carton">纸箱</string>
+    <string name="kind_fragile">易碎包裹</string>
+    <string name="kind_poulet">鸡</string>
+    <string name="kind_bidon">沉重的油桶</string>
+    <plurals name="piece_label">
+        <item quantity="other">%1$s，%2$d 格</item>
+    </plurals>
+    <string name="piece_waiting">在人行道上</string>
+    <string name="piece_selected">已选中，再点一次可旋转</string>
+    <string name="piece_placed">在车里</string>
+    <string name="piece_advised">建议</string>
+    <string name="cell_label">格子 %1$d，%2$d</string>
+    <string name="cell_galerie">车顶行李架</string>
+    <string name="cell_coffre">后备箱</string>
+    <string name="cell_window">后备箱，靠窗</string>
+    <string name="cell_free">空</string>
+    <string name="cell_taken">已占用：%1$s</string>
+    <string name="loading">布克大叔正在收拾行李…</string>
+
+    <!-- Partie -->
+    <string name="game_level">第 %1$d 关</string>
+    <string name="game_daily">每日装车</string>
+    <string name="game_hard">难关</string>
+    <string name="game_beyond">路的尽头之外</string>
+    <string name="game_pause">暂停</string>
+    <string name="game_remaining_short">待装</string>
+    <plurals name="game_remaining">
+        <item quantity="other">还有 %1$d 件行李待装</item>
+    </plurals>
+    <string name="tool_undo">撤销</string>
+    <string name="tool_hint">提示</string>
+    <string name="tool_restart">清空</string>
+
+    <!-- Bandeau de conseil -->
+    <string name="lesson_drag">把行李箱拖进后备箱。</string>
+    <string name="lesson_rotate">点两下行李可以旋转，然后放下。</string>
+    <string name="lesson_undo">拿不准？撤销免费且不限次数。</string>
+    <string name="lesson_galerie">车顶行李架也能用：草席放得下。</string>
+    <string name="lesson_fragile">易碎包裹放在最上面：什么都不能压着它。</string>
+    <string name="lesson_poulet">鸡要靠窗坐，才能透气。</string>
+    <string name="lesson_lourd">油桶很沉：放在后备箱底板上，绝不能放车顶。</string>
+    <string name="lesson_malles">大箱子来了：先把它们放好。</string>
+    <string name="refused_choose">先从人行道上选一件行李。</string>
+    <string name="refused_out">超出去了：所有东西都要放进后备箱或车顶行李架。</string>
+    <string name="refused_overlap">这个位置已经有东西了。</string>
+    <string name="refused_fragile">易碎：只能放在最上面，上面什么都不能有。</string>
+    <string name="refused_poulet">鸡要透气：放在后备箱靠窗的位置。</string>
+    <string name="refused_lourd">太沉了，不能上车顶：放在后备箱底板上。</string>
+    <string name="rule_fragile">易碎包裹：放最上面，上面不放东西。</string>
+    <string name="rule_poulet">鸡：靠后备箱的窗户。</string>
+    <string name="rule_lourd">沉重的油桶：放在后备箱底板上。</string>
+    <string name="hint_only_fit">这个角落只放得下它：%1$s。</string>
+    <string name="hint_rule">“%1$s”有自己的规矩，能放的地方不多：先放它。</string>
+    <string name="hint_biggest">先放大件：“%1$s”放这里，给小件留出位置。</string>
+    <string name="hint_tight">填满最窄的角落：“%1$s”刚好放得进。</string>
+    <string name="hint_remove">这样放会走进死胡同：把“%1$s”拿回来。</string>
+    <string name="hint_restart">这样装下去不行：清空车子重新来。</string>
+    <string name="hint_none">这里没什么可提示的：轮到你了。</string>
+    <string name="dead_end">从这里已经没法全装下了。撤销一步或拿回一件行李吧！</string>
+    <string name="upcoming">第 %1$d 关：%2$s</string>
+    <string name="feature_fragile">易碎包裹</string>
+    <string name="feature_poulet">鸡</string>
+    <string name="feature_lourd">沉重的油桶</string>
+    <string name="feature_malles">大箱子</string>
+
+    <!-- Pause -->
+    <string name="pause_title">暂停</string>
+    <string name="pause_saved">你的进度已保存，每一步都在。</string>
+    <string name="pause_resume">继续</string>
+    <string name="pause_restart">重新开始</string>
+    <string name="pause_home">主页</string>
+
+    <!-- Victoire -->
+    <string name="win_title_0">后备箱关好啦！</string>
+    <string name="win_title_1">全装好了！</string>
+    <string name="win_title_2">出发！</string>
+    <string name="win_title_3">完美装车！</string>
+    <string name="win_title_4">稳稳当当！</string>
+    <string name="win_title_5">一路顺风！</string>
+    <string name="win_title_6">装车高手！</string>
+    <string name="win_title_7">一格都没浪费！</string>
+    <plurals name="win_praise_3">
+        <item quantity="other">用 %2$d 步装好了 %1$d 件行李，全程没靠帮助。</item>
+    </plurals>
+    <plurals name="win_praise_2">
+        <item quantity="other">装好了 %1$d 件行李，一次提示都没用。</item>
+    </plurals>
+    <plurals name="win_praise_1">
+        <item quantity="other">装好了 %1$d 件行李，靠了点小帮助。</item>
+    </plurals>
+    <string name="win_chest_open">这一程走完了！“%1$s”印章收进了你的册子。</string>
+    <string name="win_unlock">下一关：%1$s。</string>
+    <string name="win_continue">继续</string>
+
+    <!-- Échec -->
+    <string name="lost_room_title">没地方了！</string>
+    <string name="lost_room_text">已经没有位置能放下：%1$s。</string>
+    <string name="lost_hole_title">留了个空洞！</string>
+    <string name="lost_hole_text">这个空洞太小，剩下最小的行李也放不进。</string>
+    <string name="lost_undo">撤销上一步</string>
+    <string name="lost_restart">重新开始</string>
+
+    <!-- Réglages -->
+    <string name="settings_title">设置</string>
+    <string name="settings_music">音乐</string>
+    <string name="settings_sfx">音效</string>
+    <string name="settings_haptics">振动</string>
+    <string name="how_title">玩法</string>
+    <string name="how_1">把每件行李从人行道拖进后备箱或车顶行李架。松手前，虚影会显示它落下的位置。</string>
+    <string name="how_2">点两下行李可以旋转。点已放好的行李可以拿回来。</string>
+    <string name="how_3">易碎的放最上面，鸡靠窗，油桶放后备箱底板。全部都要装下，不留空洞。</string>
+    <string name="how_4">撤销、提示和重新开始都免费且不限次数。</string>
+    <string name="settings_fair">这里没有强制广告，没有体力，不用等待，无需账号。全部离线可玩。</string>
+    <string name="settings_reset">清除我的进度</string>
+    <string name="settings_reset_confirm">再点一次即全部清除</string>
+    <string name="settings_version">版本 %1$s</string>
+
+    <!-- Carnet de route -->
+    <string name="album_title">旅途册子</string>
+    <string name="album_progress">%1$d / %2$d 关</string>
+    <string name="album_locked">第 %1$d 关开放</string>
+    <string name="album_stamp_done">已获得印章</string>
+    <string name="album_stamp_todo">待获得印章</string>
+    <plurals name="album_best_streak">
+        <item quantity="other">最长连续：%1$d 天</item>
+    </plurals>
+    <plurals name="album_beyond">
+        <item quantity="other">另在路的尽头之外赢了 %1$d 关。</item>
+    </plurals>
+    <string name="settings_language">语言</string>
+    <string name="language_device">手机语言</string>
+</resources>
