@@ -10,9 +10,11 @@ data class Timing(
     val turnMs: Long = 150,
     val shakeMs: Long = 320,
     val closeMs: Long = 420,
+    /** Grille résolue laissée à l'écran, animations finies, avant la fenêtre de victoire. */
+    val solvedHoldMs: Long = 900,
 ) {
     companion object {
-        val INSTANT = Timing(0, 0, 0, 0)
+        val INSTANT = Timing(0, 0, 0, 0, 0)
     }
 }
 
